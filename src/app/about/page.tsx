@@ -72,7 +72,7 @@ const COLLABS = [
     field: "Security",
     name: "Security Engineer Portfolio",
     href: "/case-study/security-engineer-portfolio",
-    img: "/images/projects/security-engineer-portfolio/desktop.png",
+    img: "/images/projects/security-engineer-portfolio/desktop.webp",
   },
   {
     field: "Design",

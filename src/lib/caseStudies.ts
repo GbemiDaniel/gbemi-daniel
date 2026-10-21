@@ -37,32 +37,37 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "security-engineer-portfolio",
     title: "Security Engineer Portfolio",
     category: "Collab",
-    stack: ["React", "Tailwind CSS", "Framer Motion"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     year: "2026",
     liveUrl: "https://okoh-bernard-portfolio.vercel.app/",
     gallery: {
       desktop: [
-        { src: "/images/projects/security-engineer-portfolio/desktop.png", label: "Home" },
-        { src: "/images/projects/security-engineer-portfolio/loader.png", label: "Loader" },
+        { src: "/images/projects/security-engineer-portfolio/desktop.webp", label: "Home" },
+        { src: "/images/projects/security-engineer-portfolio/work.webp", label: "Work" },
+        { src: "/images/projects/security-engineer-portfolio/case-study.webp", label: "Case study" },
       ],
-      mobile: [{ src: "/images/projects/security-engineer-portfolio/mobile.png", label: "Home" }],
+      mobile: [{ src: "/images/projects/security-engineer-portfolio/mobile.webp", label: "Home" }],
     },
     sections: [
       {
         heading: "The Brief",
-        body: "He needed a personal site that did more than list credentials — it needed to feel like proof of the work itself. Security research lives in precision and restraint; the site had to carry that same weight without tipping into a stereotypical 'hacker' look.",
+        body: "A cloud security and DevSecOps engineer already had a portfolio, but it read like a list of credentials. The redesign was a full rebuild around his actual work: thirty-two hands-on labs, each one finding a misconfiguration, proving the risk, fixing it and validating the fix.",
       },
       {
-        heading: "Color & Visual Identity",
-        body: "A dark backdrop, a glowing green ring around the profile photo, and monospace terminal-style headers (>_ Pentest —) that signal technical credibility the moment the page loads.",
+        heading: "Thinking & Approach",
+        body: "The site is built to make that find, prove, fix, validate arc visible. The Work page groups every lab by discipline (identity, network, compute, storage, CI/CD and more) with Cloud and DevSecOps filters, and each case study follows one template: objective, what he found, what he did, validation, and a before-and-after result.",
+      },
+      {
+        heading: "Visual Identity",
+        body: "The earlier terminal-green look is gone. The redesign sits on a deep navy ground with a teal-to-violet accent, a hologram portrait that assembles once on load in the hero, and a pill navigation with a sliding glass lens that follows the page you are on.",
       },
       {
         heading: "Custom Components",
-        body: "Faint terminal-bracket and code-fragment details sit quietly in the background — present enough to reinforce the theme, restrained enough to stay out of the way of the actual content: credentials, write-ups, and how to get in touch.",
+        body: "The lens button pair moves like a single piece of glass by mouse, touch and keyboard. Lab content is written as markdown and rendered through one case-study template, so adding a lab means adding a file. Motion respects reduced-motion settings throughout.",
       },
       {
         heading: "Outcome",
-        body: "A site that reads as credible on load, no explaining needed.",
+        body: "Still being finished: the remaining work is content and polish rather than structure. The site already reads as a working engineer's archive, with every lab one click from the proof.",
       },
     ],
   },

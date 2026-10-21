@@ -17,10 +17,10 @@ const WORK_ITEMS: (ProjectCardData & { stagger: string })[] = [
     href: "/case-study/security-engineer-portfolio",
     featured: false,
     stagger: "",
-    imgSrc: "/images/projects/security-engineer-portfolio/desktop.png",
+    imgSrc: "/images/projects/security-engineer-portfolio/desktop.webp",
     title: "Security Engineer Portfolio",
-    description: "Built a personal website for a security engineer — designed to feel serious, sharp, and trustworthy, the way his work is.",
-    tagList: ["React", "Tailwind", "Framer Motion"],
+    description: "A ground-up redesign of a cloud security engineer's portfolio: a hologram portrait, a 32-lab case-study archive, and a calm dark UI that lets the work lead.",
+    tagList: ["Next.js", "Tailwind", "Framer Motion"],
     year: "2026",
   },
   {

@@ -21,6 +21,8 @@ export type CaseStudy = {
   category: string;
   stack: string[];
   year: string;
+  /** Shown after the year, e.g. "In progress", for builds that aren't finished yet. */
+  status?: string;
   liveUrl?: string;
   /**
    * Screens per device. Add a page by appending to a list — the page
@@ -268,6 +270,41 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         heading: "Outcome",
         body: "A shared account that used to run on trust now runs on a timeline nobody can quietly bend.",
+      },
+    ],
+  },
+  "pomodoro-desktop": {
+    slug: "pomodoro-desktop",
+    title: "Pomodoro Desktop",
+    category: "Collab",
+    stack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite"],
+    year: "2026",
+    status: "In progress",
+    liveUrl: "https://pomodoro-desktop.vercel.app/",
+    gallery: {
+      desktop: [
+        { src: "/images/projects/pomodoro-desktop/timer.webp", label: "Timer" },
+        { src: "/images/projects/pomodoro-desktop/dashboard.webp", label: "Dashboard" },
+        { src: "/images/projects/pomodoro-desktop/my-day.webp", label: "My Day" },
+        { src: "/images/projects/pomodoro-desktop/task-sheet.webp", label: "Task Sheet" },
+      ],
+    },
+    sections: [
+      {
+        heading: "The Brief",
+        body: "A product designer had an idea: a focus timer and a daily planner usually live in two different apps, so the plan and the work never meet. His answer was one desktop-sized app where you plan the day, start a focus session straight from a task, and see the day's progress without leaving. The idea and the design are his; I'm building it.",
+      },
+      {
+        heading: "Thinking & Approach",
+        body: "I'm working from his high-fidelity mockups, and the build is layered. The business rules (session cycles, streaks, queue order, quick-add parsing) are plain TypeScript with no React or storage in them, so they can be tested on their own. All data stays on the device in local storage behind a single storage layer, and one shared timer lives above every screen, so moving between pages never interrupts a running session.",
+      },
+      {
+        heading: "Custom Components",
+        body: "My Day takes a one-line quick add: write something like \"Call Sam tomorrow 3pm 25m #work\" and the date, time, estimate and tag are pulled out of it. The Dashboard builds today's plan from your queue, with a milestone checklist for the current task, a focus pulse against your daily goal and a mini timer. The timer page is a full-window countdown ring with focus, short break and long break modes, and Space starts and pauses it.",
+      },
+      {
+        heading: "Where it stands",
+        body: "Working today: My Day, the Dashboard, the shared timer with breaks, the Task Sheet board and settings. Still ahead: the Analysis screen is built but empty until it has real session data, and accounts, integrations and AI suggestions are placeholders for later. The live build is open to try, but it's still changing.",
       },
     ],
   },

@@ -98,6 +98,14 @@ const COMBINED: CombinedItem[] = [
     imgSrc: "/images/projects/thrifty/desktop.png",
   },
   {
+    key: "pomodoro-desktop",
+    title: "Pomodoro Desktop",
+    category: "Collab · In progress",
+    year: "2026",
+    href: "/case-study/pomodoro-desktop",
+    imgSrc: "/images/projects/pomodoro-desktop/timer.webp",
+  },
+  {
     key: "lab",
     title: "The Lab",
     category: "Experiments",
@@ -156,6 +164,18 @@ const RAW_PROJECTS: RawProject[] = [
     featured: false,
     group: "main",
   },
+  {
+    key: "pomodoro-desktop-g",
+    title: "Pomodoro Desktop",
+    description: "A focus timer and daily planner in one desktop-sized app. I'm building a collaborator's design: plan your day, start a session from a task, and watch the day's progress. Still in progress.",
+    category: "COLLAB · IN PROGRESS",
+    tagList: ["React", "TypeScript", "Tailwind"],
+    year: "2026",
+    href: "/case-study/pomodoro-desktop",
+    imgSrc: "/images/projects/pomodoro-desktop/timer.webp",
+    featured: false,
+    group: "main",
+  },
   // ChronoVault and Thrifty are real collaborations (both have a
   // collaborator and a shipped build), not exploratory concepts — they
   // belong in Featured & Collabs like everything else real right now.
@@ -200,7 +220,7 @@ const RAW_PROJECTS: RawProject[] = [
 ];
 
 const countByCategory = (category: string) =>
-  RAW_PROJECTS.filter((p) => p.category === category).length;
+  RAW_PROJECTS.filter((p) => p.category.startsWith(category)).length;
 
 const WORK_STATS = [
   { value: RAW_PROJECTS.length, label: "Projects" },

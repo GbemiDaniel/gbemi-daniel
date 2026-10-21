@@ -60,6 +60,17 @@ const PROJECTS = [
     imgSrc: "/images/projects/thrifty/desktop.png",
     featured: false,
   },
+  {
+    key: "pomodoro-desktop-cw",
+    title: "Pomodoro Desktop",
+    description: "A focus timer and daily planner in one desktop-sized app. I'm building a collaborator's design: plan your day, start a session from a task, and watch the day's progress. Still in progress.",
+    category: "COLLAB · IN PROGRESS",
+    tagList: ["React", "TypeScript", "Tailwind"],
+    year: "2026",
+    href: "/case-study/pomodoro-desktop",
+    imgSrc: "/images/projects/pomodoro-desktop/timer.webp",
+    featured: false,
+  },
 ];
 
 export default function ClientWork() {

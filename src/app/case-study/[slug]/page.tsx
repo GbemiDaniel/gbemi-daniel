@@ -67,6 +67,7 @@ export default async function CaseStudyPage({
           <Reveal>
             <div className="my-6 font-mono text-xs text-accent max-[700px]:my-4">
               {cs.category} · {cs.year}
+              {cs.status && ` · ${cs.status}`}
             </div>
             <h1 className="m-0 mb-6 text-[clamp(26px,7vw,48px)] leading-[1.1] font-semibold max-[700px]:mb-4">
               {cs.title}

@@ -208,7 +208,7 @@ const RAW_PROJECTS: RawProject[] = [
       key: `${cp.slug}-g`,
       title: cp.title,
       description: cp.description,
-      category: "CONCEPT",
+      category: cp.status ? `CONCEPT · ${cp.status.toUpperCase()}` : "CONCEPT",
       tagList: cp.tagList,
       year: cp.year,
       href: `/concept/${cp.slug}`,

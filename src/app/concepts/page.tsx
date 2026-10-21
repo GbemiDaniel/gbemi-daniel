@@ -28,7 +28,7 @@ const PROJECTS = Object.values(CONCEPTS).map((cp) => ({
   key: cp.slug,
   title: cp.title,
   description: cp.description,
-  category: cp.category,
+  category: cp.status ? `${cp.category} · ${cp.status}` : cp.category,
   tagList: cp.tagList,
   year: cp.year,
   href: `/concept/${cp.slug}`,

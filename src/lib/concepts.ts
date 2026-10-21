@@ -15,6 +15,8 @@ export type ConceptProject = {
   /** Tech tags shown as pills on the card and detail page. */
   tagList: string[];
   year: string;
+  /** Shown after the year, e.g. "In development", for concepts that aren't finished yet. */
+  status?: string;
   liveUrl?: string;
   /**
    * CSS rotation applied to the card on the /concepts grid, e.g. "-0.8deg".
@@ -81,6 +83,42 @@ export const CONCEPTS: Record<string, ConceptProject> = {
       {
         heading: "Outcome",
         body: "It is deployed and installable as a PWA, works offline, and runs at 60 fps on a throttled mid-range profile. It has not yet been tested on a real phone, which is the honest next step — haptics, thumb hold through a full breath, and whether the ease-in pace actually feels gradual.",
+      },
+    ],
+  },
+  wonderday: {
+    slug: "wonderday",
+    title: "Wonderday",
+    category: "Experiment",
+    tagList: ["Next.js", "React Three Fiber", "Three.js", "TypeScript"],
+    year: "2026",
+    status: "In development",
+    rot: "0.8deg",
+    description:
+      "An immersive, touch-first browser build, made to see how much motion a mid-range phone can carry without lag.",
+    gallery: {
+      desktop: [{ src: "/images/concepts/wonderday/teaser.webp", label: "Teaser" }],
+    },
+    sections: [
+      {
+        heading: "The Brief",
+        body: "An immersive, touch-first experience for the browser, and a question I wanted to answer: how much motion and visual richness can a mid-range phone carry before it starts to lag? The concept itself stays under wraps for now. Wonderday is a working name.",
+      },
+      {
+        heading: "Thinking & Approach",
+        body: "Phones are the target, not an afterthought. Before the first frame, the app reads touch input, device memory and core count and picks a quality tier. Each tier has its own cap on pixel density and its own pixel budget, and the resolution adjusts on the fly to stay inside it.",
+      },
+      {
+        heading: "Custom Components",
+        body: "Frame rate is managed rather than left to chance: 30 fps at rest on phones, 60 while a finger is down, paused entirely when the tab is hidden, and calmer motion for anyone who prefers reduced motion. Shaders compile before the first reveal, and only the moving parts of a scene animate while everything static is drawn once.",
+      },
+      {
+        heading: "Testing on a real phone",
+        body: "I test on an actual budget Android with 4 GB of RAM, not just a desktop with throttling. That caught a frame-pacing bug that desktop testing hid: late frames were being drawn back to back, so the frame rate looked fine on average but felt uneven. After the fix, it holds 30 fps when calm and around 45 fps while dragging, with no quality drop.",
+      },
+      {
+        heading: "Where it stands",
+        body: "In development, with no public link or visuals yet. The performance foundation is in place and the first scene is being built on top of it.",
       },
     ],
   },

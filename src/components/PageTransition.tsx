@@ -4,8 +4,12 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { gsap, HOUSE_EASE } from "@/lib/motion";
 
 /**
- * Fades + rises each page's content in on navigation. `template.tsx`
- * remounts this on every route change, so the animation replays per page.
+ * Fades each page's content in on navigation. `template.tsx` remounts this
+ * on every route change, so the fade replays per page.
+ *
+ * Seen on every navigation, so it is as small as it can be: a 150ms opacity
+ * fade, no travel. It only exists to soften the swap so content doesn't pop.
+ * Under prefers-reduced-motion there is no fade at all.
  *
  * Targets `#main-content` specifically rather than animating its own
  * wrapper: every page already gives its content area that id, while Nav,
@@ -60,8 +64,8 @@ export default function PageTransition({ children }: { children: ReactNode }) {
     const animate = (target: HTMLElement) => {
       gsap.fromTo(
         target,
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.45, ease: HOUSE_EASE, clearProps: "transform" }
+        { opacity: 0 },
+        { opacity: 1, duration: 0.15, ease: HOUSE_EASE, clearProps: "opacity" }
       );
     };
 

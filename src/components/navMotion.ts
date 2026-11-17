@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { gsap } from "@/lib/motion";
+import { gsap, HOUSE_EASE } from "@/lib/motion";
 
 /** Below this distance (px) from the bar's centre line the cursor has pull. */
 const REACH = 340;
@@ -41,7 +41,7 @@ export function useDesktopNavMotion(rootRef: RefObject<HTMLElement | null>) {
     const prox = { v: 0 };
     const proxTo = gsap.quickTo(prox, "v", {
       duration: 0.6,
-      ease: "power2.out",
+      ease: HOUSE_EASE,
       onUpdate: () => surface.style.setProperty("--prox", prox.v.toFixed(3)),
     });
 

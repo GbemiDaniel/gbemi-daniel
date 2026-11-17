@@ -13,7 +13,7 @@
    from Space Mono caps to the Instrument Serif italic of the wordmark. */
 
 .panel {
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --rail: 68px;
   --open: 232px;
 

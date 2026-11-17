@@ -21,7 +21,7 @@ STRUCTURE AND LAYOUT
   that changes per frame is the width of one isolated box: no text reflows or
   re-wraps mid-animation, and the rail/open states are the same layout.
 - Width transition: 520ms to open, 320ms to close (closing should feel quicker than
-  opening), easing cubic-bezier(0.16, 1, 0.3, 1) everywhere.
+  opening), easing cubic-bezier(0.23, 1, 0.32, 1) everywhere.
 
 ROWS
 - Each row is [numeral][tick][label], 7px vertical padding. The numeral (01-04) is
@@ -854,7 +854,7 @@ export function RailDemo({
                       {/* inert while hidden keeps the sub-links out of the tab order. */}
                       <div
                         inert={!treeShown}
-                        className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
                         style={{ gridTemplateRows: treeShown ? "1fr" : "0fr" }}
                       >
                         <div className="overflow-hidden">
@@ -944,7 +944,7 @@ function ToggleIcon() {
    from Space Mono caps to the Instrument Serif italic of the wordmark. */
 
 .panel {
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --rail: 68px;
   --open: 232px;
 
@@ -1676,7 +1676,7 @@ export function TopbarDemo({
    (see "The letter roll" below), with no pills or colour fills. */
 
 .bar {
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .surface {

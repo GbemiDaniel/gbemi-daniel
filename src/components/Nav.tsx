@@ -9,7 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { gsap, HOUSE_EASE } from "@/lib/motion";
+import { gsap, HOUSE_EASE, MOVE_EASE } from "@/lib/motion";
 import SigilD from "./SigilD";
 import SocialIcon from "./SocialIcon";
 import { useDesktopNavMotion } from "./navMotion";
@@ -134,8 +134,10 @@ const WIPE_SHOWN = "inset(-30% -15% -30% -15%)";
 function BrandMark({ isMobile }: { isMobile: boolean }) {
   // Everything keys off the name size: the G, sigil and every gap are em
   // multiples of it, so mobile and desktop share one set of proportions
-  // instead of two hand-tuned pixel sets that drift apart.
-  const nameSize = isMobile ? 13 : 16;
+  // instead of two hand-tuned pixel sets that drift apart. The name size
+  // itself is a type token (label on the mobile bar, body on the desktop
+  // pill), so it follows the same fluid scale as the rest of the site.
+  const nameSizeClass = isMobile ? "text-label" : "text-body";
   const rootRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -158,7 +160,7 @@ function BrandMark({ isMobile }: { isMobile: boolean }) {
         .fromTo(
           root.querySelector("[data-word='bemi']"),
           { clipPath: WIPE_HIDDEN },
-          { clipPath: WIPE_SHOWN, duration: 0.45, ease: "power2.inOut" },
+          { clipPath: WIPE_SHOWN, duration: 0.45, ease: MOVE_EASE },
           "-=0.12"
         )
         .fromTo(
@@ -170,7 +172,7 @@ function BrandMark({ isMobile }: { isMobile: boolean }) {
         .fromTo(
           root.querySelector("[data-word='aniel']"),
           { clipPath: WIPE_HIDDEN },
-          { clipPath: WIPE_SHOWN, duration: 0.5, ease: "power2.inOut" },
+          { clipPath: WIPE_SHOWN, duration: 0.5, ease: MOVE_EASE },
           "-=0.2"
         );
     }, rootRef);
@@ -183,11 +185,10 @@ function BrandMark({ isMobile }: { isMobile: boolean }) {
       ref={rootRef}
       href="/"
       aria-label="Gbemi Daniel — home"
-      className="flex shrink-0 items-baseline leading-none no-underline"
-      style={{ fontSize: nameSize }}
+      className={`flex shrink-0 items-baseline leading-none no-underline ${nameSizeClass}`}
     >
       <span aria-hidden className="flex items-baseline">
-        <span data-mark="g" className={`relative -top-[0.09em] font-script text-[1.9em] leading-none font-bold ${styles.brandG}`}>
+        <span data-mark="g" className={`relative -top-[0.09em] font-script leading-none font-bold ${styles.brandG}`}>
           G
         </span>
         <WritingWord
@@ -501,7 +502,7 @@ function ChevronIcon({ open }: { open: boolean }) {
       height="12"
       viewBox="0 0 24 24"
       fill="none"
-      className={`shrink-0 transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`shrink-0 transition-transform duration-250 ease-(--ease-enter) ${
         open ? "rotate-180" : ""
       }`}
     >
@@ -534,13 +535,13 @@ function MobileNavLinks({ pathname, onNavigate }: { pathname: string; onNavigate
               <Link
                 href={link.href}
                 onClick={onNavigate}
-                className={`relative flex flex-1 items-baseline gap-3 py-4 pl-5 font-mono text-small tracking-[0.08em] no-underline outline-none transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:text-accent ${
+                className={`relative flex flex-1 items-baseline gap-3 py-4 pl-5 font-mono text-small tracking-[0.08em] no-underline outline-none transition-colors duration-200 ease-(--ease-enter) focus-visible:text-accent ${
                   hasChildren ? "pr-2" : "pr-5"
                 } ${active ? "text-accent" : "text-ink/55 active:text-ink"}`}
               >
                 <span
                   aria-hidden
-                  className={`absolute top-1/2 left-0 h-4 w-[3px] -translate-y-1/2 bg-accent transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`absolute top-1/2 left-0 h-4 w-[3px] -translate-y-1/2 bg-accent transition-transform duration-300 ease-(--ease-enter) ${
                     active ? "scale-y-100" : "scale-y-0"
                   }`}
                 />
@@ -564,7 +565,7 @@ function MobileNavLinks({ pathname, onNavigate }: { pathname: string; onNavigate
                     className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors duration-200 ${
                       isOpen
                         ? "border-accent/40 bg-accent/10 text-accent"
-                        : "border-accent/30 text-accent motion-safe:[animation:expandHint_2s_ease-out_infinite]"
+                        : "border-accent/30 text-accent hint-ring"
                     }`}
                   >
                     <ChevronIcon open={isOpen} />
@@ -576,7 +577,7 @@ function MobileNavLinks({ pathname, onNavigate }: { pathname: string; onNavigate
               <div
                 id={`mnav-sub-${link.label.toLowerCase()}`}
                 inert={!isOpen}
-                className="grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="grid transition-[grid-template-rows] duration-300 ease-(--ease-enter)"
                 style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
               >
                 <div className="overflow-hidden">

@@ -12,7 +12,7 @@
 }
 
 .reveal {
-  animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: revealUp 0.9s var(--ease-enter) both;
 }
 
 /* Same orbit as the Lab teaser and loading screen. */

@@ -211,7 +211,7 @@ export default function Resume() {
                 >
                   <span
                     aria-hidden
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-black/15 text-body text-black transition-transform duration-300 group-hover:translate-y-0.5 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-black/15 text-body text-black transition-transform duration-300 group-hover:translate-y-0.5 pulse-ring"
                   >
                     ↓
                   </span>
@@ -227,7 +227,7 @@ export default function Resume() {
                 >
                   <span
                     aria-hidden
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/12 text-body text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/12 text-body text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 pulse-ring"
                   >
                     ↗
                   </span>

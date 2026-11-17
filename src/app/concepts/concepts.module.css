@@ -32,7 +32,7 @@
 
 .floatIn {
   animation-name: floatIn;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-timing-function: var(--ease-enter);
   animation-fill-mode: both;
 }
 
@@ -65,7 +65,9 @@
   transition: border-color 0.3s ease;
 }
 
-.card:hover {
-  animation: conceptFlicker 0.5s steps(1, end) 1;
-  border-color: #c9f31d;
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    animation: conceptFlicker 0.5s steps(1, end) 1;
+    border-color: #c9f31d;
+  }
 }

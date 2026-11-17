@@ -51,9 +51,11 @@ export default function ProjectCard({
   return (
     <Link
       href={p.href}
-      onMouseEnter={onHoverStart}
-      onMouseLeave={onHoverEnd}
-      className={`group relative block overflow-hidden rounded-2xl text-inherit no-underline transition-[transform,background,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 ${className}`}
+      // Pointer events filtered to a mouse: a tap on touch would otherwise
+      // fire mouseenter with no matching leave and leave the card stuck lit.
+      onPointerEnter={(e) => e.pointerType === "mouse" && onHoverStart()}
+      onPointerLeave={(e) => e.pointerType === "mouse" && onHoverEnd()}
+      className={`group relative block overflow-hidden rounded-2xl text-inherit no-underline transition-[transform,scale,background,box-shadow] duration-300 ease-(--ease-enter) hover:-translate-y-1 ${className}`}
       style={{
         // Fill builds downward so the card is grounded at the bottom and
         // dissolves into the page at the top, where the image takes over.
@@ -134,9 +136,11 @@ export default function ProjectCard({
             {p.year}
           </span>
         </div>
+        {/* Drawn with scaleX, not width, so the hover underline never
+            triggers layout. */}
         <div
-          className="h-px bg-accent transition-[width] duration-400 ease-in-out"
-          style={{ width: hovered ? "48px" : "0px" }}
+          className="h-px w-12 origin-left bg-accent transition-transform duration-400 ease-(--ease-enter)"
+          style={{ transform: `scaleX(${hovered ? 1 : 0})` }}
         />
       </div>
     </Link>

@@ -130,6 +130,7 @@ export default async function CaseStudyPage({
                     alt={`${cs.title} hero screenshot`}
                     placeholder="Drop hero screenshot"
                     shape="rect"
+                    sizes="(max-width: 767px) calc(100vw - 40px), 936px"
                     className="block h-[480px] w-full rounded-b-xl border border-t-0 border-accent/15 max-md:h-[220px]"
                   />
                 </>
@@ -190,7 +191,7 @@ export default async function CaseStudyPage({
               <span className="text-h3 font-semibold text-ink">
                 Back to all projects
               </span>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-lead text-bg transition-[transform,box-shadow] duration-300 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1] max-md:h-9 max-md:w-9">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-lead text-bg pulse-ring transition-transform duration-300 max-md:h-9 max-md:w-9">
                 →
               </span>
             </span>

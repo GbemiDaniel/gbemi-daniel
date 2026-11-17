@@ -31,6 +31,26 @@
   --text-display--line-height: 1.1;
 }
 
+/* The two house curves from CLAUDE.md section 4. Components reference these
+   instead of repeating the numbers: --ease-enter for things entering and
+   leaving, --ease-move for things already on screen that move or morph.
+   (GSAP's equivalents are HOUSE_EASE and MOVE_EASE in lib/motion.ts.) */
+:root {
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Tailwind v4's hover: already waits for (hover: hover). Add pointer: fine so
+   a hybrid device on touch never gets sticky hover states. Every hover: and
+   group-hover: class on the site goes through this one definition. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 html {
   height: 100%;
   color-scheme: dark;
@@ -137,17 +157,6 @@ img {
   }
 }
 
-@keyframes arrowPulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(201, 243, 29, 0.5);
-  }
-  100% {
-    transform: scale(1.08);
-    box-shadow: 0 0 0 8px rgba(201, 243, 29, 0);
-  }
-}
-
 @keyframes blink {
   0%,
   50% {
@@ -159,12 +168,84 @@ img {
   }
 }
 
-@keyframes expandHint {
+/* ── Interaction primitives ─────────────────────────────────────────────
+   Layered under Tailwind's utilities, so a class on the element always wins. */
+@layer base {
+  a[href],
+  button,
+  [role="button"],
+  summary,
+  label,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  /* Press feedback for every link-as-control and button: scale(0.97), 160ms,
+     using the individual `scale` property so it composes with any translate
+     or rotate the element already has. Instant on touch (no delay before the
+     :active state applies). Opt out with data-no-press. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(a[href], button:not(:disabled), [role="button"]):not([data-no-press]) {
+      transition: scale 160ms var(--ease-enter);
+    }
+    :is(a[href], button:not(:disabled), [role="button"]):not([data-no-press]):active {
+      scale: 0.97;
+    }
+  }
+
+  /* A ring that expands off the element and fades out. It replaces the old
+     box-shadow keyframes: only transform and opacity animate. The pseudo
+     element is invisible at rest, so it costs nothing until it plays. */
+  .pulse-ring,
+  .hint-ring {
+    position: relative;
+  }
+  .pulse-ring::after,
+  .hint-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1.5px solid var(--color-accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .pulse-ring::after,
+    .pulse-ring:hover::after {
+      animation: ringOut 600ms var(--ease-enter) 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hint-ring::after {
+      animation: ringHint 2s var(--ease-enter) infinite;
+    }
+  }
+}
+
+@keyframes ringOut {
+  from {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes ringHint {
   0% {
-    box-shadow: 0 0 0 0 rgba(201, 243, 29, 0.45);
+    transform: scale(1);
+    opacity: 0.45;
   }
   70%,
   100% {
-    box-shadow: 0 0 0 7px rgba(201, 243, 29, 0);
+    transform: scale(1.45);
+    opacity: 0;
   }
 }

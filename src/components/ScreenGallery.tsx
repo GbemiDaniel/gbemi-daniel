@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
-import Image from "next/image";
+import ImageSlot from "./ImageSlot";
 import type { Gallery, Screen } from "@/lib/caseStudies";
 
 type Device = "desktop" | "mobile";
 
-const ease = "ease-[cubic-bezier(0.16,1,0.3,1)]";
+const ease = "ease-(--ease-enter)";
 const chromeDot = "h-[7px] w-[7px] rounded-full bg-ink/20";
 
 function MonitorIcon() {
@@ -67,13 +67,14 @@ function ScreenStack({
             i === page ? "opacity-100" : "opacity-0"
           }`}
         >
-          <Image
+          <ImageSlot
             src={screen.src}
             alt={`${title} — ${screen.label} page, ${device} view`}
-            fill
+            shape="rect"
+            objectFit="contain"
             sizes={sizes}
             priority={priority && i === 0}
-            className="object-contain"
+            className="h-full w-full"
           />
         </div>
       ))}
@@ -197,7 +198,7 @@ export default function ScreenGallery({
             page={device === "desktop" ? current : Math.min(page, gallery.desktop.length - 1)}
             title={title}
             device="desktop"
-            sizes="(max-width: 1023px) 100vw, 1000px"
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1000px) calc(100vw - 64px), 936px"
             priority={priority}
           />
         </div>

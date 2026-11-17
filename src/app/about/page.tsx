@@ -38,7 +38,7 @@ function Section({
   );
 }
 const arrowCircleBase =
-  "flex shrink-0 items-center justify-center rounded-full bg-accent text-bg transition-[transform,box-shadow] duration-300 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]";
+  "flex shrink-0 items-center justify-center rounded-full bg-accent text-bg pulse-ring transition-transform duration-300";
 const inlineLink =
   "text-ink underline decoration-accent/50 underline-offset-[5px] transition-colors hover:text-accent";
 
@@ -90,13 +90,13 @@ const COLLABS = [
 
 const chromeDot = "h-[7px] w-[7px] rounded-full bg-ink/20";
 const tileBase =
-  "group relative overflow-hidden rounded-2xl border border-accent/15 bg-[rgba(0,0,0,0.12)] p-8 transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent/50 hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.5)] max-md:p-5";
+  "group relative overflow-hidden rounded-2xl border border-accent/15 bg-[rgba(0,0,0,0.12)] p-8 transition-[border-color,box-shadow] duration-300 ease-(--ease-enter) hover:border-accent/50 hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.5)] max-md:p-5";
 
 // Small visual per principle, each built from a motif the site already uses.
 
 /** Vision — the camera-frame brackets from the photos, tightening on hover. */
 function VisionMark() {
-  const corner = "absolute h-3 w-3 border-accent transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
+  const corner = "absolute h-3 w-3 border-accent transition-transform duration-500 ease-(--ease-enter)";
   return (
     <div className="relative h-11 w-16" aria-hidden>
       <span className={`${corner} top-0 left-0 border-t-2 border-l-2 group-hover:translate-x-1.5 group-hover:translate-y-1`} />
@@ -267,7 +267,7 @@ export default function About() {
                         {TOOLS.map((tool) => (
                           <span
                             key={tool}
-                            className="rounded-full border border-accent/20 px-3 py-1.5 font-mono text-label tracking-wider text-ink/60 transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent hover:bg-accent hover:text-bg"
+                            className="rounded-full border border-accent/20 px-3 py-1.5 font-mono text-label tracking-wider text-ink/60 transition-colors duration-250 ease-(--ease-enter) hover:border-accent hover:bg-accent hover:text-bg"
                           >
                             {tool}
                           </span>
@@ -366,7 +366,7 @@ export default function About() {
                 </>
               );
               const cardClass =
-                "group block text-inherit no-underline transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1";
+                "group block text-inherit no-underline transition-transform duration-300 ease-(--ease-enter) hover:-translate-y-1";
               return c.external ? (
                 <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
                   {body}

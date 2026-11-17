@@ -21,7 +21,7 @@
 }
 
 .barSweep {
-  animation: ldBarSweep 1.3s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  animation: ldBarSweep 1.3s var(--ease-move) infinite;
 }
 
 /* Held back for 250ms: if the route is ready by then it never shows at all.
@@ -36,7 +36,7 @@
 }
 
 .appear {
-  animation: ldAppear 160ms cubic-bezier(0.23, 1, 0.32, 1) 250ms both;
+  animation: ldAppear 160ms var(--ease-enter) 250ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -312,7 +312,7 @@ export function RailDemo({
                       {/* inert while hidden keeps the sub-links out of the tab order. */}
                       <div
                         inert={!treeShown}
-                        className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
                         style={{ gridTemplateRows: treeShown ? "1fr" : "0fr" }}
                       >
                         <div className="overflow-hidden">

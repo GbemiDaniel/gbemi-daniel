@@ -32,7 +32,7 @@ export default function SocialIcon({
       rel="noopener noreferrer"
       aria-label={LABELS[network]}
       style={{ width: size, height: size, minWidth: size }}
-      className="inline-flex shrink-0 items-center justify-center rounded-full border border-ink/18 text-ink/60 transition-[border-color,background,color,transform] duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-accent hover:bg-accent/8 hover:text-accent"
+      className="inline-flex shrink-0 items-center justify-center rounded-full border border-ink/18 text-ink/60 transition-[border-color,background,color,transform] duration-[250ms] ease-(--ease-enter) hover:-translate-y-0.5 hover:border-accent hover:bg-accent/8 hover:text-accent"
     >
       {network === "x" && (
         <svg width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none">

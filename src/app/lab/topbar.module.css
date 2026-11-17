@@ -11,7 +11,7 @@
    (see "The letter roll" below), with no pills or colour fills. */
 
 .bar {
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .surface {

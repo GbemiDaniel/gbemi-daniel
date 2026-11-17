@@ -33,8 +33,8 @@ export default function JargonTranslator() {
 
   return (
     <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
       className="overflow-hidden rounded-xl border border-accent/15 bg-[rgba(0,0,0,0.18)]"
     >
       <div className="flex items-center gap-1.5 border-b border-accent/12 bg-band px-3.5 py-2.5">
@@ -68,7 +68,7 @@ export default function JargonTranslator() {
           return (
             <div
               key={p.jargon}
-              className={`absolute inset-0 flex flex-col justify-center gap-4 px-7 transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] max-md:px-5 ${
+              className={`absolute inset-0 flex flex-col justify-center gap-4 px-7 transition-[opacity,transform] duration-600 ease-(--ease-enter) max-md:px-5 ${
                 on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
               }`}
             >

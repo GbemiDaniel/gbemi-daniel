@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -79,22 +78,14 @@ export default function Concepts() {
                   style={{ transform: "rotate(-4deg)" }}
                 />
                 <div className="relative overflow-hidden rounded-t-[9px]">
-                  {p.imgSrc ? (
-                    <Image
-                      src={p.imgSrc}
-                      alt={p.title}
-                      width={640}
-                      height={200}
-                      className="h-[200px] w-full object-cover [filter:saturate(0.9)] max-md:h-[150px]"
-                    />
-                  ) : (
-                    <ImageSlot
-                      alt={p.title}
-                      placeholder="Drop project image"
-                      shape="rect"
-                      className="h-[200px] w-full [filter:saturate(0.9)] max-md:h-[150px]"
-                    />
-                  )}
+                  <ImageSlot
+                    src={p.imgSrc}
+                    alt={p.title}
+                    placeholder="Drop project image"
+                    shape="rect"
+                    sizes="(max-width: 767px) calc(100vw - 40px), 550px"
+                    className="h-[200px] w-full [filter:saturate(0.9)] max-md:h-[150px]"
+                  />
                   <span
                     className="absolute top-3.5 right-3.5 rounded-full border border-accent/30 bg-[rgba(11,8,16,0.7)] px-2.5 py-1 font-mono text-label tracking-[0.06em] text-ink/60 max-md:px-2"
                     style={{ transform: "rotate(3deg)" }}

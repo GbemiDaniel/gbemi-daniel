@@ -155,12 +155,12 @@ export default function Lab() {
                   key={card.id}
                   onClick={open}
                   onKeyDown={keyActivate(open)}
-                  onMouseEnter={() => setHovered(card.id)}
-                  onMouseLeave={() => setHovered(null)}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(card.id)}
+                  onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(null)}
                   tabIndex={0}
                   role="button"
                   aria-label={`Open ${card.codename} lab file${card.desktopOnly ? " — best on a larger screen" : ""}`}
-                  className="cursor-pointer overflow-hidden rounded-2xl bg-band outline-none transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[3px] focus-visible:border-accent"
+                  className="cursor-pointer overflow-hidden rounded-2xl bg-band outline-none transition-[border-color,box-shadow,transform,scale] duration-300 ease-(--ease-enter) hover:-translate-y-[3px] focus-visible:border-accent"
                   style={{
                     border: `1px solid ${on ? "rgba(201,243,29,0.5)" : "rgba(201,243,29,0.12)"}`,
                     boxShadow: on ? "0 16px 36px -12px rgba(201,243,29,0.18)" : "0 0 0 rgba(0,0,0,0)",

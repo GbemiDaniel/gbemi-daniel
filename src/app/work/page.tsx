@@ -22,6 +22,7 @@ import Nav, { NAV_CLEARANCE } from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ImageSlot from "@/components/ImageSlot";
 import ProjectCard from "@/components/ProjectCard";
+import { SCROLL_TOP_CLASS } from "@/components/ScrollTopButton";
 import { CONCEPTS } from "@/lib/concepts";
 import styles from "./work.module.css";
 
@@ -877,7 +878,7 @@ export default function Work() {
                       zIndex: z,
                       pointerEvents: pe,
                       transition:
-                        "transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease",
+                        "transform 0.55s var(--ease-enter), opacity 0.45s ease",
                       boxShadow: "0 24px 50px -20px rgba(0,0,0,0.6)",
                     }}
                   >
@@ -1203,13 +1204,16 @@ export default function Work() {
         <Footer />
       </div>
 
-      <span
+      <button
+        type="button"
+        aria-label="Back to top"
+        tabIndex={showTop ? 0 : -1}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed right-7 bottom-7 z-60 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-accent text-body text-bg shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)] transition-opacity duration-250 [@media(hover:hover)]:hover:animate-[arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
+        className={SCROLL_TOP_CLASS}
         style={{ opacity: showTop ? 1 : 0, pointerEvents: showTop ? "auto" : "none" }}
       >
-        ↑
-      </span>
+        <span aria-hidden>↑</span>
+      </button>
     </div>
   );
 }

@@ -13,6 +13,6 @@
 
 .curtainRise {
   animation-name: curtainRise;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-timing-function: var(--ease-enter);
   animation-fill-mode: both;
 }

@@ -46,7 +46,7 @@
   overflow: hidden;
   background: rgba(255, 255, 255, 0.15);
   transform-origin: top;
-  animation: ruleDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  animation: ruleDraw 0.9s var(--ease-enter) 0.35s both;
 }
 
 /* Accent pulse that travels down the line every few seconds. */
@@ -58,7 +58,7 @@
   height: 35%;
   background: linear-gradient(to bottom, transparent, var(--color-accent), transparent);
   transform: translateY(-100%);
-  animation: ruleSpark 3.6s cubic-bezier(0.65, 0, 0.35, 1) 1.4s infinite;
+  animation: ruleSpark 3.6s var(--ease-move) 1.4s infinite;
 }
 
 .rulePlus {
@@ -68,7 +68,7 @@
   width: 11px;
   height: 11px;
   translate: -50% -50%;
-  animation: plusIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  animation: plusIn 0.6s var(--ease-enter) 0.15s both;
 }
 
 .rulePlus::before,

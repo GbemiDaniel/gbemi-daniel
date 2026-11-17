@@ -106,7 +106,7 @@ const sectionLink =
   "inline-flex items-center gap-2 text-small text-ink/60 no-underline hover:text-accent";
 const chromeDot = "h-[7px] w-[7px] rounded-full bg-ink/20";
 const arrowCircleBase =
-  "flex shrink-0 items-center justify-center rounded-full bg-accent text-bg transition-[transform,box-shadow] duration-300 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]";
+  "flex shrink-0 items-center justify-center rounded-full bg-accent text-bg pulse-ring transition-transform duration-300";
 
 function MarqueeGroup() {
   return (
@@ -251,7 +251,7 @@ export default function Home() {
           </Reveal>
 
           <div className="flex flex-wrap items-start gap-7">
-            {WORK_ITEMS.map((item, i) => (
+            {WORK_ITEMS.map((item) => (
               <ProjectCard
                 key={item.key}
                 project={item}
@@ -259,7 +259,6 @@ export default function Home() {
                 onHoverStart={() => setHoveredWork(item.key)}
                 onHoverEnd={() => setHoveredWork(null)}
                 className={`min-w-0 flex-1 basis-70 ${item.stagger}`}
-                priority={i === 0}
               />
             ))}
           </div>
@@ -282,8 +281,8 @@ export default function Home() {
 
           <div
             className={`${styles.marqueeMask} relative overflow-hidden py-6.5`}
-            onMouseEnter={() => setMarqueeHover(true)}
-            onMouseLeave={() => setMarqueeHover(false)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setMarqueeHover(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setMarqueeHover(false)}
           >
             <div
               className={`${styles.marqueeTrack} flex w-max ${
@@ -299,7 +298,7 @@ export default function Home() {
             {STACK_PILLS.map((pill) => (
               <span
                 key={pill}
-                className="rounded-full border border-accent/20 px-4 py-2 font-mono text-label tracking-wider text-ink/60 transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent hover:bg-accent hover:text-bg"
+                className="rounded-full border border-accent/20 px-4 py-2 font-mono text-label tracking-wider text-ink/60 transition-colors duration-250 ease-(--ease-enter) hover:border-accent hover:bg-accent hover:text-bg"
               >
                 {pill}
               </span>
@@ -330,7 +329,7 @@ export default function Home() {
           </Reveal>
           <Link
             href="/about"
-            className="block overflow-hidden rounded-xl border border-accent/15 text-inherit no-underline transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-accent/40"
+            className="block overflow-hidden rounded-xl border border-accent/15 text-inherit no-underline transition-[border-color,transform] duration-300 ease-(--ease-enter) hover:-translate-y-1 hover:border-accent/40"
           >
             <div className="flex flex-wrap">
               <div className="w-65 flex-[0_0_260px] max-md:w-full max-md:flex-[1_1_100%]">
@@ -393,14 +392,14 @@ export default function Home() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative flex flex-1 items-center justify-center overflow-hidden py-4 font-mono text-label tracking-widest text-ink/50 no-underline transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent/5 hover:text-accent ${
+                  className={`group relative flex flex-1 items-center justify-center overflow-hidden py-4 font-mono text-label tracking-widest text-ink/50 no-underline transition-colors duration-250 ease-(--ease-enter) hover:bg-accent/5 hover:text-accent ${
                     i < CONTACT_SOCIALS.length - 1
                       ? "border-r border-accent/15 md:border-r-0 md:border-b"
                       : ""
                   }`}
                 >
                   {s.label}
-                  <span className="absolute inset-0 flex scale-[0.6] items-center justify-center bg-bg opacity-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100">
+                  <span className="absolute inset-0 flex scale-[0.6] items-center justify-center bg-bg opacity-0 transition-[opacity,transform] duration-300 ease-(--ease-enter) group-hover:scale-100 group-hover:opacity-100">
                     {s.icon}
                   </span>
                 </a>

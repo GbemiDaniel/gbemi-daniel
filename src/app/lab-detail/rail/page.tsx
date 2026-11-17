@@ -63,7 +63,7 @@ const DATA_TAGS = [
   "cascade 640ms",
   "110 + row·50 + i·18 ms",
   "intent 70ms · grace 280ms",
-  "ease = cubic-bezier(0.16, 1, 0.3, 1)",
+  "ease = cubic-bezier(0.23, 1, 0.32, 1)",
 ];
 
 const STACK_TAGS = [
@@ -91,7 +91,7 @@ function Switch({ label, on, onChange }: { label: string; on: boolean; onChange:
         style={{ background: on ? "#C9F31D" : "rgba(242,239,233,0.15)" }}
       >
         <span
-          className="absolute top-[2px] h-[10px] w-[10px] rounded-full transition-[left] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className="absolute top-[2px] h-[10px] w-[10px] rounded-full transition-[left] duration-300 ease-(--ease-enter)"
           style={{ left: on ? 14 : 2, background: on ? "#120E17" : "rgba(242,239,233,0.55)" }}
         />
       </span>

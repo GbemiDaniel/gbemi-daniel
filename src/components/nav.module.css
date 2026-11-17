@@ -8,7 +8,7 @@
    any of this. */
 
 .bar {
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: var(--ease-enter);
 }
 
 /* Once content scrolls underneath, a soft scrim fades in behind the whole
@@ -157,18 +157,20 @@
   background-repeat: no-repeat;
   transition: background-position 0s;
 }
-.brand:hover .brandG {
-  background-position:
-    -30% 0,
-    0 0;
-  transition: background-position 900ms cubic-bezier(0.65, 0, 0.35, 1);
-}
 .brand [data-mark="sigil"] {
   transition: filter 600ms var(--ease) 0ms;
 }
-.brand:hover [data-mark="sigil"] {
-  filter: brightness(1.3) drop-shadow(0 0 6px rgba(201, 243, 29, 0.35));
-  transition-delay: 250ms;
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brandG {
+    background-position:
+      -30% 0,
+      0 0;
+    transition: background-position 900ms var(--ease-move);
+  }
+  .brand:hover [data-mark="sigil"] {
+    filter: brightness(1.3) drop-shadow(0 0 6px rgba(201, 243, 29, 0.35));
+    transition-delay: 250ms;
+  }
 }
 
 /* ── Résumé call to action ───────────────────────────────────────────── */
@@ -198,14 +200,12 @@
 }
 /* Three classes deep so it beats the generic .link:hover colour, which
    otherwise turned the label light on the lime fill. */
-.link.cta:hover,
 .link.cta:focus-visible,
 .link.cta[aria-current] {
   color: var(--color-bg);
   border-color: var(--color-accent);
   box-shadow: 0 0 24px rgba(201, 243, 29, 0.25);
 }
-.cta:hover::before,
 .cta:focus-visible::before,
 .cta[aria-current]::before {
   transform: translateY(0);
@@ -214,8 +214,18 @@
   font-size: var(--text-label);
   transition: transform 460ms var(--ease);
 }
-.cta:hover .ctaArrow {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .link.cta:hover {
+    color: var(--color-bg);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 24px rgba(201, 243, 29, 0.25);
+  }
+  .cta:hover::before {
+    transform: translateY(0);
+  }
+  .cta:hover .ctaArrow {
+    transform: translate(2px, -2px);
+  }
 }
 
 /* ── Rows ─────────────────────────────────────────────────────────────── */
@@ -233,15 +243,19 @@
   transition: color 300ms var(--ease);
 }
 
-.link:hover,
 .link:focus-visible,
 .link[data-active] {
   color: var(--color-ink);
 }
 
-/* Focus through type: hovering one item quietly steps the others back. */
-.list:has(.link:hover) .link:not(:hover) {
-  color: rgba(242, 239, 233, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--color-ink);
+  }
+  /* Focus through type: hovering one item quietly steps the others back. */
+  .list:has(.link:hover) .link:not(:hover) {
+    color: rgba(242, 239, 233, 0.28);
+  }
 }
 
 /* The one hairline of accent: the branch off the Work dropdown's tree line,
@@ -263,9 +277,13 @@
     transform 420ms var(--ease),
     opacity 300ms var(--ease);
 }
-.link:hover .tick::before,
 .link:focus-visible .tick::before {
   transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .tick::before {
+    transform: scaleX(1);
+  }
 }
 .link[data-active] .tick::before {
   transform: scaleX(1);
@@ -340,15 +358,21 @@
 
 /* Hover / focus: front rolls out the top, back rises in. The serif face
    also rests rolled on its own (Writing) pages. */
-.link:hover .mono > span,
 .link:focus-visible .mono > span,
 .link[data-active] .roll[data-face="serif"] .mono > span {
   transform: translateY(-105%);
 }
-.link:hover .back > span,
 .link:focus-visible .back > span,
 .link[data-active] .roll[data-face="serif"] .back > span {
   transform: translateY(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .mono > span {
+    transform: translateY(-105%);
+  }
+  .link:hover .back > span {
+    transform: translateY(0);
+  }
 }
 
 /* Resting in the serif (on the Writing pages), the box sizes to the serif
@@ -376,8 +400,10 @@
 .chevron[data-open] {
   transform: rotate(180deg);
 }
-.link:hover .chevron {
-  opacity: 0.9;
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .chevron {
+    opacity: 0.9;
+  }
 }
 
 /* ── Work dropdown ────────────────────────────────────────────────────── */
@@ -468,6 +494,10 @@
    the D's own palette), clipped to the glyph so the two capitals read as a
    matched pair instead of a flat lime G beside a metallic D. */
 .brandG {
+  /* The G is 1.9x the wordmark it sits beside. That ratio is the logo's
+     proportion, not a type size on the scale: it is relative to the
+     token-sized name, so it scales with it. Deliberately kept as em. */
+  font-size: 1.9em;
   background: linear-gradient(
     165deg,
     #e5ea9c 0%,

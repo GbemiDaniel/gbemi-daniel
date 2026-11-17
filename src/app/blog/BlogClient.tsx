@@ -69,8 +69,8 @@ export default function BlogClient({
         <section className="mx-auto max-w-[1200px] px-8 py-12 max-md:px-5 max-md:py-6">
           <Link
             href={`/article?post=${featured.slug}`}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
             className="grid items-center gap-10 text-inherit no-underline transition-opacity duration-350 max-md:gap-4"
             style={{
               gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",

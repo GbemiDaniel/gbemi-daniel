@@ -780,7 +780,7 @@ export function RailDemo({
           aria-hidden
           className="pointer-events-none absolute top-3 bottom-3 left-3 z-30 w-[232px] rounded-[22px] border border-dashed border-accent/40"
         >
-          <span className="absolute right-3 bottom-2 font-mono text-[9px] tracking-[0.08em] text-accent/70">
+          <span className="absolute right-3 bottom-2 font-mono text-label tracking-[0.08em] text-accent/70">
             LAYOUT BOX · 232PX
           </span>
         </div>
@@ -797,8 +797,8 @@ export function RailDemo({
         <div className={styles.panel + " h-full"} data-expanded={expanded || undefined} data-phase={phase}>
           <div className={styles.inner + " flex h-full flex-col px-[22px] pt-5 pb-4"}>
             <span className="flex items-baseline gap-px">
-              <span className="font-script text-[32px] leading-none font-bold text-accent">G</span>
-              <span data-word="bemi" className="font-serif-italic text-[16px] text-ink/85 italic">
+              <span className="font-script text-h2 leading-none font-bold text-accent">G</span>
+              <span data-word="bemi" className="font-serif-italic text-body text-ink/85 italic">
                 bemi
               </span>
             </span>
@@ -884,7 +884,7 @@ export function RailDemo({
 
             {tree && (
               <div className="grid items-end *:[grid-area:1/1]">
-                <div className={styles.openOnly + " font-mono text-[10px] tracking-[0.08em] text-accent/70"}>
+                <div className={styles.openOnly + " font-mono text-label tracking-[0.08em] text-accent/70"}>
                   RÉSUMÉ ↓
                 </div>
                 {section && (
@@ -1032,7 +1032,7 @@ function ToggleIcon() {
   flex-shrink: 0;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--text-label);
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
   color: rgba(242, 239, 233, 0.3);
@@ -1110,20 +1110,20 @@ function ToggleIcon() {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-label);
   letter-spacing: 0.12em;
 }
 .serif {
   font-family: var(--font-serif-italic);
   font-style: italic;
-  font-size: 18px;
+  font-size: var(--text-lead);
   letter-spacing: 0.005em;
 }
 .sub .mono {
-  font-size: 11px;
+  font-size: var(--text-label);
 }
 .sub .serif {
-  font-size: 16px;
+  font-size: var(--text-body);
 }
 
 .mono > span,
@@ -1216,7 +1216,7 @@ function ToggleIcon() {
   transform: rotate(180deg);
   font-family: var(--font-serif-italic);
   font-style: italic;
-  font-size: 15px;
+  font-size: var(--text-body);
   letter-spacing: 0.02em;
   color: rgba(242, 239, 233, 0.45);
   white-space: nowrap;
@@ -1565,12 +1565,12 @@ export function TopbarDemo({
         >
           <span className="flex shrink-0 items-baseline gap-2">
             <span className="flex items-baseline gap-px">
-              <span className="font-script text-[32px] leading-none font-bold text-accent">G</span>
-              <span className="font-serif-italic text-[16px] text-ink/85 italic">bemi</span>
+              <span className="font-script text-h2 leading-none font-bold text-accent">G</span>
+              <span className="font-serif-italic text-body text-ink/85 italic">bemi</span>
             </span>
             <span className="flex items-baseline gap-1">
               <SigilD style={{ height: 25, width: "auto" }} />
-              <span className="font-serif-italic text-[16px] text-ink/85 italic">aniel</span>
+              <span className="font-serif-italic text-body text-ink/85 italic">aniel</span>
             </span>
           </span>
 
@@ -1651,7 +1651,7 @@ export function TopbarDemo({
 
           <ItemEl interactive={interactive} className={styles.link} {...track("RÉSUMÉ")}>
             <RollLabel label="Résumé" xray={xray} />
-            <span aria-hidden className="ml-1 font-mono text-[11px] text-accent/80">
+            <span aria-hidden className="ml-1 font-mono text-label text-accent/80">
               ↓
             </span>
           </ItemEl>
@@ -1790,18 +1790,18 @@ export function TopbarDemo({
 .mono,
 .roll[data-face="mono"] .back {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-label);
   letter-spacing: 0.12em;
 }
 .roll[data-face="serif"] .back {
   font-family: var(--font-serif-italic);
   font-style: italic;
-  font-size: 18px;
+  font-size: var(--text-lead);
   letter-spacing: 0.005em;
 }
 .sub .mono,
 .sub .roll[data-face="mono"] .back {
-  font-size: 11px;
+  font-size: var(--text-label);
 }
 
 .mono > span,

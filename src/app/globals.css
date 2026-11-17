@@ -10,6 +10,25 @@
   --font-mono: var(--font-space-mono), monospace;
   --font-script: var(--font-dancing-script), cursive;
   --font-serif-italic: var(--font-instrument-serif), serif;
+
+  /* Type scale: the only font sizes components may use (text-label ... text-display).
+     Each is fluid between 390px and 1280px wide, so no per-breakpoint size overrides.
+     Defaults are reset so a stray text-sm or text-[13px] can't sneak back in. */
+  --text-*: initial;
+  --text-label: clamp(0.75rem, 0.7225rem + 0.1124vw, 0.8125rem);
+  --text-label--line-height: 1.4;
+  --text-small: clamp(0.875rem, 0.8475rem + 0.1124vw, 0.9375rem);
+  --text-small--line-height: 1.5;
+  --text-body: clamp(0.9375rem, 0.91rem + 0.1124vw, 1rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.0625rem, 0.981rem + 0.337vw, 1.25rem);
+  --text-lead--line-height: 1.45;
+  --text-h3: clamp(1.25rem, 1.086rem + 0.674vw, 1.625rem);
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(1.5rem, 1.062rem + 1.798vw, 2.5rem);
+  --text-h2--line-height: 1.2;
+  --text-display: clamp(1.875rem, 1.2725rem + 2.472vw, 3.25rem);
+  --text-display--line-height: 1.1;
 }
 
 html {
@@ -40,7 +59,7 @@ img {
   max-width: 100%;
 }
 
-@media (max-width: 699px) {
+@media (max-width: 767px) {
   body {
     padding-top: 60px;
   }
@@ -51,7 +70,7 @@ img {
    rather than body, so each page's own background gradient still runs up
    behind the bar; scroll-padding keeps in-page anchors and the skip link
    from landing underneath it. */
-@media (min-width: 700px) {
+@media (min-width: 768px) {
   html {
     scroll-padding-top: 84px;
   }

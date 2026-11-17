@@ -15,13 +15,17 @@ import { gsap, ScrollTrigger, HOUSE_EASE } from "@/lib/motion";
  * Batching still staggers children that cross the threshold together; it
  * just lets a child that arrives later wait for its own turn.
  *
- * Respects prefers-reduced-motion (renders statically visible instead).
+ * Seen on every page, many times per visit, so it stays short and small:
+ * 12px of travel over 0.4s, triggered at 92% of the viewport so the text has
+ * landed well before it reaches reading position. Only opacity and transform
+ * animate. Under prefers-reduced-motion the travel is dropped and the quick
+ * opacity fade stays.
  */
 export default function Reveal({
   children,
   className,
-  y = 24,
-  duration = 0.7,
+  y: travel = 12,
+  duration: requestedDuration = 0.4,
   delay = 0,
   stagger,
 }: {
@@ -37,7 +41,9 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const y = reduced ? 0 : travel;
+    const duration = reduced ? Math.min(requestedDuration, 0.2) : requestedDuration;
 
     const ctx = gsap.context(() => {
       if (stagger) {
@@ -47,12 +53,12 @@ export default function Reveal({
         // doesn't pre-render the "from" state on its own. Without this,
         // targets sit fully visible from first paint and only snap to
         // hidden right as onEnter fires, which for anything already inside
-        // the "top 88%" band at load (most of a short page) happens on the
+        // the "top 92%" band at load (most of a short page) happens on the
         // very next tick — reading as no animation at all rather than a
         // scroll-triggered fade.
         gsap.set(targets, { opacity: 0, y });
         ScrollTrigger.batch(targets, {
-          start: "top 88%",
+          start: "top 92%",
           once: true,
           onEnter: (batch) =>
             gsap.to(batch, { opacity: 1, y: 0, duration, delay, stagger, ease: HOUSE_EASE }),
@@ -67,14 +73,14 @@ export default function Reveal({
             duration,
             delay,
             ease: HOUSE_EASE,
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
           }
         );
       }
     }, ref);
 
     return () => ctx.revert();
-  }, [y, duration, delay, stagger]);
+  }, [travel, requestedDuration, delay, stagger]);
 
   return (
     <div ref={ref} className={className}>

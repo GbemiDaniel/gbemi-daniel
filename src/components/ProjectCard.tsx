@@ -87,20 +87,20 @@ export default function ProjectCard({
           placeholder="Drop project image"
           src={p.imgSrc}
           objectFit="contain"
-          sizes="(max-width: 700px) 80vw, 320px"
+          sizes="(max-width: 767px) 80vw, 320px"
           shape="rect"
           priority={priority}
-          className="h-52 w-full max-[700px]:h-40"
+          className="h-52 w-full max-md:h-40"
         />
         {p.featured && (
-          <span className="absolute top-3.5 left-3.5 rounded-full border border-accent/30 bg-[rgba(11,8,16,0.7)] px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-accent backdrop-blur-sm max-[700px]:px-2 max-[700px]:text-[9px]">
+          <span className="absolute top-3.5 left-3.5 rounded-full border border-accent/30 bg-[rgba(11,8,16,0.7)] px-2.5 py-1 font-mono text-label font-bold tracking-wider text-accent backdrop-blur-sm max-md:px-2">
             FEATURED
           </span>
         )}
       </div>
-      <div className="p-5 max-[700px]:p-4">
+      <div className="p-5 max-md:p-4">
         {p.category && (
-          <div className="mb-2 flex items-center gap-2 font-mono text-[11px] text-accent max-[700px]:mb-1.5 max-[700px]:text-[10px]">
+          <div className="mb-2 flex items-center gap-2 font-mono text-label text-accent max-md:mb-1.5">
             <span>{p.category}</span>
             {/* Dim-but-present by default (not opacity:0) so touch devices —
                 which never trigger :hover — still get an actionability cue;
@@ -113,24 +113,24 @@ export default function ProjectCard({
             </span>
           </div>
         )}
-        <h3 className="m-0 mb-2 truncate text-[19px] font-semibold max-[700px]:mb-1 max-[700px]:text-[16px]">
+        <h3 className="m-0 mb-2 truncate text-lead font-semibold max-md:mb-1">
           {p.title}
         </h3>
-        <p className="m-0 mb-4.5 line-clamp-3 h-15.5 text-[13px] leading-[1.55] text-ink/55 max-[700px]:mb-3.5 max-[700px]:line-clamp-3 max-[700px]:h-14 max-[700px]:text-[12.5px] max-[700px]:leading-[1.5]">
+        <p className="m-0 mb-4.5 line-clamp-3 h-15.5 text-small leading-[1.55] text-ink/55 max-md:mb-3.5 max-md:line-clamp-3 max-md:h-14 max-md:leading-[1.5]">
           {p.description}
         </p>
-        <div className="mb-3 flex flex-wrap gap-1.5 max-[700px]:mb-2">
+        <div className="mb-3 flex flex-wrap gap-1.5 max-md:mb-2">
           {p.tagList.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-ink/15 px-2 py-0.75 font-mono text-[10px] text-ink/55 max-[700px]:px-1.5 max-[700px]:text-[9px]"
+              className="rounded-full border border-ink/15 px-2 py-0.75 font-mono text-label text-ink/55 max-md:px-1.5"
             >
               {tag}
             </span>
           ))}
           {/* text-ink/35 measures ~2.9:1 against this card's background —
               under the 4.5:1 AA floor for small text. /50 clears it (~4.8:1). */}
-          <span className="ml-auto self-center font-mono text-[10px] text-ink/50 max-[700px]:text-[9px]">
+          <span className="ml-auto self-center font-mono text-label text-ink/50">
             {p.year}
           </span>
         </div>

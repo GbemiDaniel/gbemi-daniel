@@ -375,8 +375,8 @@ function CurvedWallRow({ cards }: { cards: WallCard[] }) {
   return (
     <div>
       <div className="mb-5 text-center">
-        <div className="text-[17px] font-semibold">{active?.title}</div>
-        <div className="mt-0.5 font-mono text-[11px] text-ink/45">{active?.subtitle}</div>
+        <div className="text-lead font-semibold">{active?.title}</div>
+        <div className="mt-0.5 font-mono text-label text-ink/45">{active?.subtitle}</div>
       </div>
       <div
         ref={trackRef}
@@ -405,7 +405,7 @@ function CurvedWallRow({ cards }: { cards: WallCard[] }) {
         })}
       </div>
       <div className="mt-4 flex justify-center">
-        <span className="rounded-full border border-accent/25 px-3 py-1 font-mono text-[11px] text-accent/80">
+        <span className="rounded-full border border-accent/25 px-3 py-1 font-mono text-label text-accent/80">
           {String(activeIndex + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}
         </span>
       </div>
@@ -603,8 +603,8 @@ export default function Work() {
   useEffect(() => {
     const checkSize = () => {
       const w = window.innerWidth;
-      setIsMobile(w < 700);
-      setIsNarrow(w < 950);
+      setIsMobile(w < 768);
+      setIsNarrow(w < 1024);
       setViewportH(window.innerHeight);
     };
     checkSize();
@@ -733,7 +733,7 @@ export default function Work() {
       hovered={hovered === p.key}
       onHoverStart={() => setHovered(p.key)}
       onHoverEnd={() => setHovered(null)}
-      className={`w-[min(320px,80vw)] flex-none shrink-0 snap-center max-[700px]:w-[80vw] ${stackClassFor(i)}`}
+      className={`w-[min(320px,80vw)] flex-none shrink-0 snap-center max-md:w-[80vw] ${stackClassFor(i)}`}
     />
   );
 
@@ -746,29 +746,29 @@ export default function Work() {
         {/* Clip on the full-width section so the glow isn't cut off in a
             hard edge where the 1200px content box ends. */}
         <section className="overflow-hidden">
-          <div className="relative mx-auto max-w-300 px-8 pt-16 pb-10 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-6">
+          <div className="relative mx-auto max-w-300 px-8 pt-16 pb-10 max-md:px-5 max-md:pt-5 max-md:pb-6">
             <div className="pointer-events-none absolute -top-25 right-[-5%] h-105 w-105 rounded-full bg-[radial-gradient(circle,rgba(140,210,60,0.12),transparent_70%)] blur-[50px]" />
-            <div className="relative mb-4 text-[13px] tracking-widest text-ink/50 uppercase">
+            <div className="relative mb-4 text-small tracking-widest text-ink/50 uppercase">
               Selected Work
             </div>
-            <h1 className="relative m-0 mb-3 text-[clamp(28px,4.2vw,44px)] leading-[1.15] font-bold">
+            <h1 className="relative m-0 mb-3 text-display leading-[1.15] font-bold">
               Some of this is mine.{" "}
               <span className="text-accent">The rest, I built for people I worked with.</span>
             </h1>
-            <p className="relative m-0 max-w-140 text-[15px] text-ink/55">
+            <p className="relative m-0 max-w-140 text-body text-ink/55">
               Real projects for real people — each one built to fit who it&apos;s actually for, not
               copied from the last one.
             </p>
 
             {/* Counted from the project list rather than typed in, so the
                 numbers can't drift as projects are added. */}
-            <div className="relative mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-accent/12 pt-6 max-[700px]:mt-6 max-[700px]:gap-x-6 max-[700px]:pt-5">
+            <div className="relative mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-accent/12 pt-6 max-md:mt-6 max-md:gap-x-6 max-md:pt-5">
               {WORK_STATS.map((stat) => (
                 <div key={stat.label} className="flex items-baseline gap-2.5">
-                  <span className="font-mono text-[22px] leading-none font-bold text-accent tabular-nums max-[700px]:text-lg">
+                  <span className="font-mono text-h3 leading-none font-bold text-accent tabular-nums">
                     {String(stat.value).padStart(2, "0")}
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-ink/45 uppercase">
+                  <span className="font-mono text-label tracking-[0.12em] text-ink/45 uppercase">
                     {stat.label}
                   </span>
                 </div>
@@ -790,14 +790,14 @@ export default function Work() {
             {!isMobile && (
               <>
                 <div className="absolute top-1/2 left-8 z-5 flex max-w-40 -translate-y-1/2 items-baseline gap-3.5">
-                  <span className="font-mono text-xs text-accent">
+                  <span className="font-mono text-label text-accent">
                     {String(active + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-lg leading-[1.3] font-semibold">{activeItem.title}</span>
+                  <span className="text-lead leading-[1.3] font-semibold">{activeItem.title}</span>
                 </div>
                 <div className="absolute right-8 bottom-6 z-5 text-right">
-                  <div className="mb-0.5 text-[15px] font-semibold">{activeItem.category}</div>
-                  <div className="font-mono text-[11px] text-ink/40">{activeItem.year}</div>
+                  <div className="mb-0.5 text-body font-semibold">{activeItem.category}</div>
+                  <div className="font-mono text-label text-ink/40">{activeItem.year}</div>
                 </div>
               </>
             )}
@@ -811,7 +811,7 @@ export default function Work() {
                     tabIndex={0}
                     role="button"
                     aria-label={c.title}
-                    className="cursor-pointer font-mono text-[11px] tracking-[0.02em] outline-none transition-colors duration-300 focus-visible:underline"
+                    className="cursor-pointer font-mono text-label tracking-[0.02em] outline-none transition-colors duration-300 focus-visible:underline"
                     style={{
                       color: i === active ? "#C9F31D" : "rgba(242,239,233,0.35)",
                       fontWeight: i === active ? 700 : 400,
@@ -889,7 +889,7 @@ export default function Work() {
                           </div>
                           <span className="absolute top-1/2 left-1/2 h-2.5 w-2.5 -m-1.25 rounded-full bg-ink/50" />
                         </div>
-                        <span className="font-mono text-[11px] tracking-[0.08em] text-ink/50">
+                        <span className="font-mono text-label tracking-[0.08em] text-ink/50">
                           VISIT THE LAB →
                         </span>
                       </div>
@@ -900,13 +900,13 @@ export default function Work() {
                           placeholder="Drop project image"
                           src={card.imgSrc}
                           objectFit="contain"
-                          sizes="(max-width: 700px) 310px, (max-width: 950px) 320px, 480px"
+                          sizes="(max-width: 767px) 310px, (max-width: 1023px) 320px, 480px"
                           shape="rect"
                           priority={offset === 0}
                           className="h-full w-full"
                         />
                         {offset === 0 && (
-                          <span className="absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-full bg-[rgba(11,8,16,0.7)] px-3 py-1.5 font-mono text-[10px] tracking-wider text-ink backdrop-blur-sm">
+                          <span className="absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-full bg-[rgba(11,8,16,0.7)] px-3 py-1.5 font-mono text-label tracking-wider text-ink backdrop-blur-sm">
                             ↗ VIEW
                           </span>
                         )}
@@ -946,14 +946,14 @@ export default function Work() {
               <div className="flex shrink-0 flex-col gap-3 border-t border-accent/10 px-1 pt-4 pb-1.5">
                 <div className="flex items-baseline justify-between gap-3">
                   <div className="flex min-w-0 items-baseline gap-2">
-                    <span className="shrink-0 font-mono text-xs text-accent">
+                    <span className="shrink-0 font-mono text-label text-accent">
                       {String(active + 1).padStart(2, "0")}
                     </span>
-                    <span className="truncate text-base font-semibold">{activeItem.title}</span>
+                    <span className="truncate text-body font-semibold">{activeItem.title}</span>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="text-[12px] font-semibold">{activeItem.category}</div>
-                    <div className="font-mono text-[10px] text-ink/40">{activeItem.year}</div>
+                    <div className="text-label font-semibold">{activeItem.category}</div>
+                    <div className="font-mono text-label text-ink/40">{activeItem.year}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -997,12 +997,12 @@ export default function Work() {
         {/* FEATURED & COLLABS */}
         <section className="mx-auto max-w-300 px-8 pt-6 pb-8">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
-            <div className="font-mono text-xs tracking-widest text-ink/40">
+            <div className="font-mono text-label tracking-widest text-ink/40">
               <span className="text-accent">01</span> — FEATURED &amp; COLLABS
             </div>
             <Link
               href="/client-work"
-              className="font-mono text-[11px] tracking-[0.08em] text-accent no-underline hover:underline"
+              className="font-mono text-label tracking-[0.08em] text-accent no-underline hover:underline"
             >
               VIEW ALL →
             </Link>
@@ -1049,7 +1049,7 @@ export default function Work() {
         {/* CONCEPTS */}
         <section className="mx-auto max-w-300 px-8 pt-2 pb-8">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
-            <div className="font-mono text-xs tracking-widest text-ink/40">
+            <div className="font-mono text-label tracking-widest text-ink/40">
               <span className="text-accent">02</span> — CONCEPTS
             </div>
           </div>
@@ -1067,11 +1067,11 @@ export default function Work() {
                 >
                   {conceptProjects.map((p, i) => projectCard(p, i))}
                   <div
-                    className={`min-h-50 w-[min(320px,80vw)] flex-none shrink-0 snap-center rounded-xl border border-dashed border-accent/25 p-5 text-center max-[700px]:min-h-35 max-[700px]:w-[72vw] max-[700px]:p-3.5 ${styles.stack1}`}
+                    className={`min-h-50 w-[min(320px,80vw)] flex-none shrink-0 snap-center rounded-xl border border-dashed border-accent/25 p-5 text-center max-md:min-h-35 max-md:w-[72vw] max-md:p-3.5 ${styles.stack1}`}
                   >
                     <div className="flex h-full flex-col items-center justify-center gap-2.5">
-                      <span className="font-mono text-[26px] text-accent/60">+</span>
-                      <span className="font-mono text-[11px] tracking-[0.06em] text-ink/40">
+                      <span className="font-mono text-h3 text-accent/60">+</span>
+                      <span className="font-mono text-label tracking-[0.06em] text-ink/40">
                         More concepts
                         <br />
                         brewing
@@ -1079,11 +1079,11 @@ export default function Work() {
                     </div>
                   </div>
                   <div
-                    className={`min-h-50 w-[min(320px,80vw)] flex-none shrink-0 snap-center rounded-xl border border-dashed border-accent/15 p-5 text-center max-[700px]:min-h-35 max-[700px]:w-[72vw] max-[700px]:p-3.5 ${styles.stack2}`}
+                    className={`min-h-50 w-[min(320px,80vw)] flex-none shrink-0 snap-center rounded-xl border border-dashed border-accent/15 p-5 text-center max-md:min-h-35 max-md:w-[72vw] max-md:p-3.5 ${styles.stack2}`}
                   >
                     <div className="flex h-full flex-col items-center justify-center gap-2.5">
-                      <span className="font-mono text-[26px] text-accent/40">?</span>
-                      <span className="font-mono text-[11px] tracking-[0.06em] text-ink/30">
+                      <span className="font-mono text-h3 text-accent/40">?</span>
+                      <span className="font-mono text-label tracking-[0.06em] text-ink/30">
                         Still sketching
                         <br />
                         the next one
@@ -1120,8 +1120,8 @@ export default function Work() {
                   node: (
                     <div className="min-h-50 w-[320px] rounded-xl border border-dashed border-accent/25 p-5 text-center">
                       <div className="flex h-full flex-col items-center justify-center gap-2.5">
-                        <span className="font-mono text-[26px] text-accent/60">+</span>
-                        <span className="font-mono text-[11px] tracking-[0.06em] text-ink/40">
+                        <span className="font-mono text-h3 text-accent/60">+</span>
+                        <span className="font-mono text-label tracking-[0.06em] text-ink/40">
                           More concepts
                           <br />
                           brewing
@@ -1137,8 +1137,8 @@ export default function Work() {
                   node: (
                     <div className="min-h-50 w-[320px] rounded-xl border border-dashed border-accent/15 p-5 text-center">
                       <div className="flex h-full flex-col items-center justify-center gap-2.5">
-                        <span className="font-mono text-[26px] text-accent/40">?</span>
-                        <span className="font-mono text-[11px] tracking-[0.06em] text-ink/30">
+                        <span className="font-mono text-h3 text-accent/40">?</span>
+                        <span className="font-mono text-label tracking-[0.06em] text-ink/30">
                           Still sketching
                           <br />
                           the next one
@@ -1155,34 +1155,34 @@ export default function Work() {
         {/* LAB TEASER */}
         <section className="mx-auto max-w-300 px-8 pt-2 pb-24">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
-            <div className="font-mono text-xs tracking-widest text-ink/40">
+            <div className="font-mono text-label tracking-widest text-ink/40">
               <span className="text-accent">03</span> — LAB
             </div>
             <Link
               href="/lab"
-              className="font-mono text-[11px] tracking-[0.08em] text-accent no-underline hover:underline"
+              className="font-mono text-label tracking-[0.08em] text-accent no-underline hover:underline"
             >
               VIEW ALL →
             </Link>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-8 rounded-2xl border border-accent/15 p-8 max-[700px]:flex-col-reverse max-[700px]:items-stretch max-[700px]:gap-5 max-[700px]:p-0">
-            <div className="max-w-120 max-[700px]:max-w-none max-[700px]:px-5 max-[700px]:pb-5">
-              <h3 className="m-0 mb-2.5 text-[22px] font-bold max-[700px]:text-[18px]">
+          <div className="flex flex-wrap items-center justify-between gap-8 rounded-2xl border border-accent/15 p-8 max-md:flex-col-reverse max-md:items-stretch max-md:gap-5 max-md:p-0">
+            <div className="max-w-120 max-md:max-w-none max-md:px-5 max-md:pb-5">
+              <h3 className="m-0 mb-2.5 text-h3 font-bold">
                 Not everything here is a project for a client.
               </h3>
-              <p className="m-0 mb-4 text-sm leading-relaxed text-ink/55 max-[700px]:text-[13px]">
+              <p className="m-0 mb-4 text-small leading-relaxed text-ink/55">
                 Small interaction studies and interface experiments — some finished, some just
                 proof a hunch works.
               </p>
               <Link
                 href="/lab"
-                className="inline-flex items-center gap-2 text-[13px] text-accent no-underline hover:underline"
+                className="inline-flex items-center gap-2 text-small text-accent no-underline hover:underline"
               >
                 Visit the Lab →
               </Link>
             </div>
-            <div className="flex gap-4 max-[700px]:justify-center max-[700px]:gap-3 max-[700px]:rounded-t-2xl max-[700px]:border-b max-[700px]:border-accent/15 max-[700px]:bg-band max-[700px]:p-5">
-              <div className="flex h-22.5 w-22.5 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-band max-[700px]:bg-bg">
+            <div className="flex gap-4 max-md:justify-center max-md:gap-3 max-md:rounded-t-2xl max-md:border-b max-md:border-accent/15 max-md:bg-band max-md:p-5">
+              <div className="flex h-22.5 w-22.5 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-band max-md:bg-bg">
                 <div className="relative h-11 w-11">
                   <div className={`absolute inset-0 ${styles.orbitSpin}`}>
                     <span className="absolute top-0 left-1/2 h-1.5 w-1.5 -ml-0.75 rounded-full bg-accent shadow-[0_0_8px_2px_rgba(201,243,29,0.5)]" />
@@ -1190,7 +1190,7 @@ export default function Work() {
                   <span className="absolute top-1/2 left-1/2 h-2 w-2 -m-1 rounded-full bg-ink/50" />
                 </div>
               </div>
-              <div className="flex h-22.5 w-22.5 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-accent/20 bg-band max-[700px]:bg-bg">
+              <div className="flex h-22.5 w-22.5 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-accent/20 bg-band max-md:bg-bg">
                 <div
                   className="h-15 w-15 bg-[radial-gradient(rgba(201,243,29,0.35)_1px,transparent_1.5px)]"
                   style={{ backgroundSize: "12px 12px" }}
@@ -1205,7 +1205,7 @@ export default function Work() {
 
       <span
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed right-7 bottom-7 z-60 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-accent text-base text-bg shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)] transition-opacity duration-250 [@media(hover:hover)]:hover:animate-[arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
+        className="fixed right-7 bottom-7 z-60 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-accent text-body text-bg shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)] transition-opacity duration-250 [@media(hover:hover)]:hover:animate-[arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
         style={{ opacity: showTop ? 1 : 0, pointerEvents: showTop ? "auto" : "none" }}
       >
         ↑

@@ -294,12 +294,12 @@ export function TopbarDemo({
         >
           <span className="flex shrink-0 items-baseline gap-2">
             <span className="flex items-baseline gap-px">
-              <span className="font-script text-[32px] leading-none font-bold text-accent">G</span>
-              <span className="font-serif-italic text-[16px] text-ink/85 italic">bemi</span>
+              <span className="font-script text-h2 leading-none font-bold text-accent">G</span>
+              <span className="font-serif-italic text-body text-ink/85 italic">bemi</span>
             </span>
             <span className="flex items-baseline gap-1">
               <SigilD style={{ height: 25, width: "auto" }} />
-              <span className="font-serif-italic text-[16px] text-ink/85 italic">aniel</span>
+              <span className="font-serif-italic text-body text-ink/85 italic">aniel</span>
             </span>
           </span>
 
@@ -380,7 +380,7 @@ export function TopbarDemo({
 
           <ItemEl interactive={interactive} className={styles.link} {...track("RÉSUMÉ")}>
             <RollLabel label="Résumé" xray={xray} />
-            <span aria-hidden className="ml-1 font-mono text-[11px] text-accent/80">
+            <span aria-hidden className="ml-1 font-mono text-label text-accent/80">
               ↓
             </span>
           </ItemEl>

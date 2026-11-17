@@ -43,10 +43,10 @@ export default function CameraFrame({
             opacity: 1,
             x: 0,
             y: 0,
-            duration: 0.6,
-            delay: 0.1 + i * 0.06,
+            duration: 0.4,
+            delay: i * 0.04,
             ease: HOUSE_EASE,
-            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
           }
         );
       });

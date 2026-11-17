@@ -3,8 +3,8 @@
 import { useState, type FormEvent } from "react";
 
 const fieldClass =
-  "rounded-[10px] border border-accent/15 bg-white/3 px-4 py-3.5 font-grotesk text-[15px] text-ink outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent focus:shadow-[0_0_0_3px_rgba(201,243,29,0.15)] placeholder:text-ink/35";
-const labelClass = "flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-ink/45 uppercase";
+  "rounded-[10px] border border-accent/15 bg-white/3 px-4 py-3.5 font-grotesk text-body text-ink outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent focus:shadow-[0_0_0_3px_rgba(201,243,29,0.15)] placeholder:text-ink/35";
+const labelClass = "flex items-center gap-2 font-mono text-label tracking-[0.1em] text-ink/45 uppercase";
 const chromeDot = "h-[7px] w-[7px] rounded-full bg-ink/20";
 
 const FIELDS = [
@@ -32,7 +32,7 @@ export default function ContactForm() {
         <span className={chromeDot} />
         <span className={chromeDot} />
       </div>
-      <div className="flex flex-col gap-5 rounded-b-xl border border-t-0 border-accent/15 bg-[rgba(0,0,0,0.12)] p-7 max-[700px]:gap-4 max-[700px]:p-5">
+      <div className="flex flex-col gap-5 rounded-b-xl border border-t-0 border-accent/15 bg-[rgba(0,0,0,0.12)] p-7 max-md:gap-4 max-md:p-5">
         <div className="flex flex-col gap-2">
           <label className={labelClass} htmlFor="name">
             <span className="text-accent/60">{FIELDS[0].num}</span> {FIELDS[0].label}
@@ -81,14 +81,14 @@ export default function ContactForm() {
             type="submit"
             className="group flex cursor-pointer items-center gap-3 rounded-full bg-accent py-2 pr-6 pl-2 text-bg shadow-[0_0_24px_rgba(201,243,29,0.25)] transition-[box-shadow,opacity] duration-300 hover:opacity-90"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bg/15 text-base transition-transform duration-300 group-hover:translate-x-0.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bg/15 text-body transition-transform duration-300 group-hover:translate-x-0.5">
               →
             </span>
-            <span className="font-mono text-[13px] font-bold tracking-[0.08em]">
+            <span className="font-mono text-small font-bold tracking-[0.08em]">
               SEND MESSAGE
             </span>
           </button>
-          <span className="font-mono text-[11px] text-ink/35">
+          <span className="font-mono text-label text-ink/35">
             Opens in your email app
           </span>
         </div>

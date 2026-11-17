@@ -47,18 +47,18 @@ export default function BlogClient({
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* MASTHEAD */}
-        <section className="mx-auto max-w-[1200px] px-8 pt-16 pb-2 max-[700px]:px-5 max-[700px]:pt-5">
-          <div className="mb-4 text-[13px] tracking-[0.1em] text-ink/50 uppercase max-[700px]:mb-3">
+        <section className="mx-auto max-w-[1200px] px-8 pt-16 pb-2 max-md:px-5 max-md:pt-5">
+          <div className="mb-4 text-small tracking-[0.1em] text-ink/50 uppercase max-md:mb-3">
             Writing
           </div>
-          <h1 className="m-0 mb-6 max-w-[760px] text-[clamp(28px,7vw,46px)] leading-[1.15] font-semibold max-[700px]:mb-4">
+          <h1 className="m-0 mb-6 max-w-[760px] text-display leading-[1.15] font-semibold max-md:mb-4">
             Posts, threads and notes from{" "}
             <span className="font-serif-italic text-accent italic font-normal">
               wherever I published them.
             </span>
           </h1>
-          <div className="border-b border-accent/12 pb-8 max-[700px]:pb-5">
-            <span className="text-[13px] text-ink/55">
+          <div className="border-b border-accent/12 pb-8 max-md:pb-5">
+            <span className="text-small text-ink/55">
               Collected from X, Dev.to, Medium and LinkedIn — previewed here, read in full where
               it lives.
             </span>
@@ -66,12 +66,12 @@ export default function BlogClient({
         </section>
 
         {/* FEATURED PIECE */}
-        <section className="mx-auto max-w-[1200px] px-8 py-12 max-[700px]:px-5 max-[700px]:py-6">
+        <section className="mx-auto max-w-[1200px] px-8 py-12 max-md:px-5 max-md:py-6">
           <Link
             href={`/article?post=${featured.slug}`}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="grid items-center gap-10 text-inherit no-underline transition-opacity duration-350 max-[700px]:gap-4"
+            className="grid items-center gap-10 text-inherit no-underline transition-opacity duration-350 max-md:gap-4"
             style={{
               gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
               opacity: fading ? 0 : 1,
@@ -83,11 +83,11 @@ export default function BlogClient({
               src={featured.coverImage}
               shape="rounded"
               radius={16}
-              sizes="(max-width: 700px) calc(100vw - 40px), 548px"
-              className="h-[340px] w-full max-[700px]:h-[180px]"
+              sizes="(max-width: 767px) calc(100vw - 40px), 548px"
+              className="h-[340px] w-full max-md:h-[180px]"
             />
             <div>
-              <div className="mb-4 flex flex-wrap items-center gap-2.5 font-mono text-xs text-accent max-[700px]:mb-2.5">
+              <div className="mb-4 flex flex-wrap items-center gap-2.5 font-mono text-label text-accent max-md:mb-2.5">
                 <span className="rounded-full border border-accent/35 px-2.5 py-1">
                   {featured.tag}
                 </span>
@@ -98,13 +98,13 @@ export default function BlogClient({
                   {featured.date} · {featured.readTime} read
                 </span>
               </div>
-              <h2 className="font-serif-italic m-0 mb-3.5 text-[32px] leading-[1.2] font-normal italic max-[700px]:mb-2 max-[700px]:text-[22px]">
+              <h2 className="font-serif-italic m-0 mb-3.5 text-h2 leading-[1.2] font-normal italic max-md:mb-2">
                 {featured.title}
               </h2>
-              <p className="m-0 mb-4.5 max-w-[460px] text-[15px] leading-[1.7] text-ink/60 max-[700px]:mb-3 max-[700px]:line-clamp-2 max-[700px]:text-[13px]">
+              <p className="m-0 mb-4.5 max-w-[460px] text-body leading-[1.7] text-ink/60 max-md:mb-3 max-md:line-clamp-2">
                 {featured.excerpt}
               </p>
-              <span className="border-b border-accent pb-0.5 text-[13px] text-accent">
+              <span className="border-b border-accent pb-0.5 text-small text-accent">
                 Preview the piece →
               </span>
             </div>
@@ -125,16 +125,16 @@ export default function BlogClient({
         </section>
 
         {/* MORE WRITING */}
-        <section className="mx-auto max-w-[1200px] px-8 pt-6 pb-20 max-[700px]:px-5 max-[700px]:pb-12">
-          <div className="mb-2 text-xs tracking-[0.1em] text-ink/40 uppercase">More writing</div>
+        <section className="mx-auto max-w-[1200px] px-8 pt-6 pb-20 max-md:px-5 max-md:pb-12">
+          <div className="mb-2 text-label tracking-[0.1em] text-ink/40 uppercase">More writing</div>
           {POSTS.map((post) => (
             <Link
               key={post.slug}
               href={`/article?post=${post.slug}`}
-              className="flex flex-wrap items-baseline justify-between gap-6 border-t border-accent/12 py-7 text-inherit no-underline hover:text-accent max-[700px]:gap-2 max-[700px]:py-4"
+              className="flex flex-wrap items-baseline justify-between gap-6 border-t border-accent/12 py-7 text-inherit no-underline hover:text-accent max-md:gap-2 max-md:py-4"
             >
-              <div className="flex max-w-[600px] flex-col gap-2 max-[700px]:gap-1.5">
-                <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-accent/70">
+              <div className="flex max-w-[600px] flex-col gap-2 max-md:gap-1.5">
+                <div className="flex flex-wrap items-center gap-2.5 font-mono text-label text-accent/70">
                   <span className="rounded-full border border-accent/25 px-2.5 py-[3px]">
                     {post.tag}
                   </span>
@@ -142,14 +142,14 @@ export default function BlogClient({
                     <PlatformBadge platform={post.platform} size={11} />
                   </span>
                 </div>
-                <h3 className="font-serif-italic m-0 text-[22px] font-normal text-inherit italic max-[700px]:text-[17px]">
+                <h3 className="font-serif-italic m-0 text-h3 font-normal text-inherit italic">
                   {post.title}
                 </h3>
-                <p className="m-0 text-sm text-ink/55 max-[700px]:line-clamp-2 max-[700px]:text-[12.5px]">
+                <p className="m-0 text-small text-ink/55 max-md:line-clamp-2">
                   {post.excerpt}
                 </p>
               </div>
-              <span className="font-mono text-xs whitespace-nowrap text-ink/40">
+              <span className="font-mono text-label whitespace-nowrap text-ink/40">
                 {post.date} · {post.readTime}
               </span>
             </Link>

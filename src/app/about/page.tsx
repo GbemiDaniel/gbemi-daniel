@@ -10,8 +10,8 @@ import styles from "./about.module.css";
 
 // Same section vocabulary as the Home page, so About reads as part of the
 // same site rather than its own thing.
-const sectionLabel = "mb-4 font-mono text-xs tracking-[0.1em] text-ink/40";
-const sectionHeading = "m-0 mb-4 text-[clamp(26px,3.6vw,38px)] font-bold leading-[1.15]";
+const sectionLabel = "mb-4 font-mono text-label tracking-[0.1em] text-ink/40";
+const sectionHeading = "m-0 mb-4 text-h2 font-bold leading-[1.15]";
 /**
  * The divider (and any clipping) belongs to the full-width section, while the
  * content stays capped at 1200px inside, the same split the Footer uses.
@@ -30,7 +30,7 @@ function Section({
   return (
     <section className={`border-t border-accent/12 ${className}`}>
       <div
-        className={`mx-auto max-w-300 px-8 py-20 max-[700px]:px-5 max-[700px]:py-12 ${innerClassName}`}
+        className={`mx-auto max-w-300 px-8 py-20 max-md:px-5 max-md:py-12 ${innerClassName}`}
       >
         {children}
       </div>
@@ -90,7 +90,7 @@ const COLLABS = [
 
 const chromeDot = "h-[7px] w-[7px] rounded-full bg-ink/20";
 const tileBase =
-  "group relative overflow-hidden rounded-2xl border border-accent/15 bg-[rgba(0,0,0,0.12)] p-8 transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent/50 hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.5)] max-[700px]:p-5";
+  "group relative overflow-hidden rounded-2xl border border-accent/15 bg-[rgba(0,0,0,0.12)] p-8 transition-[border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent/50 hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.5)] max-md:p-5";
 
 // Small visual per principle, each built from a motif the site already uses.
 
@@ -145,27 +145,27 @@ export default function About() {
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* INTRO */}
-        <section className="mx-auto max-w-300 px-8 pt-16 pb-20 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-12">
+        <section className="mx-auto max-w-300 px-8 pt-16 pb-20 max-md:px-5 max-md:pt-5 max-md:pb-12">
           <div
-            className="grid items-stretch gap-12 max-[700px]:gap-6"
+            className="grid items-stretch gap-12 max-md:gap-6"
             style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}
           >
             <div className={`flex flex-col justify-center ${styles.reveal}`}>
-              <div className="mb-5 text-[13px] tracking-widest text-ink/50 uppercase">About</div>
-              <h1 className="m-0 mb-6 text-[clamp(30px,4.5vw,46px)] leading-[1.15] font-semibold">
+              <div className="mb-5 text-small tracking-widest text-ink/50 uppercase">About</div>
+              <h1 className="m-0 mb-6 text-display leading-[1.15] font-semibold">
                 From ideas to products — built to standard,{" "}
                 <span className="text-accent [text-shadow:0_0_18px_rgba(201,243,29,0.5)]">
                   built for real users.
                 </span>
               </h1>
-              <p className="m-0 max-w-120 text-base leading-[1.7] text-ink/62">
+              <p className="m-0 max-w-120 text-body leading-[1.7] text-ink/62">
                 I&apos;m Daniel, a frontend engineer with a creative, problem-solving approach. I
                 work with founders, teams, agencies, and anyone with an idea worth building — and I
                 make sure you&apos;re understood before a single line of code gets written.
               </p>
             </div>
             <div
-              className={`relative aspect-4/5 min-[700px]:aspect-auto min-[700px]:min-h-105 ${styles.reveal}`}
+              className={`relative aspect-4/5 md:aspect-auto md:min-h-105 ${styles.reveal}`}
               style={{ animationDelay: "0.15s" }}
             >
               <span className="absolute -top-2.5 -left-2.5 z-2 h-5.5 w-5.5 border-t-2 border-l-2 border-accent" />
@@ -177,12 +177,12 @@ export default function About() {
                 placeholder="Drop Daniel's photo"
                 src="/images/portrait-about.jpg"
                 objectPosition="center 20%"
-                sizes="(max-width: 700px) 90vw, 500px"
+                sizes="(max-width: 767px) 90vw, 500px"
                 shape="rounded"
                 radius={24}
                 className="absolute inset-0 h-full w-full"
               />
-              <div className="absolute top-3 left-3 z-2 rounded bg-[rgba(11,8,16,0.55)] px-2 py-1 font-mono text-[10px] text-ink backdrop-blur-sm">
+              <div className="absolute top-3 left-3 z-2 rounded bg-[rgba(11,8,16,0.55)] px-2 py-1 font-mono text-label text-ink backdrop-blur-sm">
                 ABOUT.JPG
               </div>
             </div>
@@ -191,7 +191,7 @@ export default function About() {
 
         {/* 01 — WORKING WITH ME */}
         <Section>
-          <div className="grid gap-14 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] min-[900px]:items-center max-[900px]:gap-8">
+          <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center max-lg:gap-8">
             <Reveal>
               <div className={sectionLabel}>
                 <span className="text-accent">01</span> — WORKING WITH ME
@@ -199,7 +199,7 @@ export default function About() {
               <h2 className={`${sectionHeading} mb-0!`}>
                 You won&apos;t need to <span className="text-accent">speak tech.</span>
               </h2>
-              <p className="m-0 mt-5 max-w-115 text-base leading-[1.7] text-ink/62 max-[700px]:text-[15px]">
+              <p className="m-0 mt-5 max-w-115 text-body leading-[1.7] text-ink/62">
                 Most people I build for aren&apos;t technical, and they shouldn&apos;t have to be. I
                 listen first, explain things in plain language, and keep you in on the decisions
                 that matter — so you always know what&apos;s being built, and why.
@@ -215,7 +215,7 @@ export default function About() {
 
         {/* 02 — HOW I BUILD */}
         <Section>
-          <Reveal className="mb-10 max-[700px]:mb-6">
+          <Reveal className="mb-10 max-md:mb-6">
             <div className={sectionLabel}>
               <span className="text-accent">02</span> — HOW I BUILD
             </div>
@@ -229,7 +229,7 @@ export default function About() {
               the wide cards take a full row and the narrow two pair up. */}
           <Reveal
             stagger={0.08}
-            className="grid gap-5 min-[700px]:grid-cols-2 min-[1000px]:grid-cols-6 max-[700px]:gap-3"
+            className="grid gap-5 md:grid-cols-2 lg:grid-cols-6 max-md:gap-3"
           >
             {PRINCIPLES.map((p, i) => {
               const wide = i === 0 || i === 3;
@@ -238,36 +238,36 @@ export default function About() {
                 <div
                   key={p.num}
                   className={`${tileBase} ${
-                    wide ? "min-[700px]:col-span-2 min-[1000px]:col-span-4" : "min-[1000px]:col-span-2"
+                    wide ? "md:col-span-2 lg:col-span-4" : "lg:col-span-2"
                   }`}
                 >
-                  <span className="pointer-events-none absolute top-4 right-5 font-mono text-[56px] leading-none font-bold text-ink/6 max-[700px]:text-[36px]">
+                  <span className="pointer-events-none absolute top-4 right-5 font-mono text-display leading-none font-bold text-ink/6">
                     {p.num}
                   </span>
-                  {mark && <div className="mb-7 max-[700px]:mb-5">{mark}</div>}
-                  <div className="relative mb-2.5 pr-16 text-xl font-semibold max-[700px]:mb-1.5 max-[700px]:pr-10 max-[700px]:text-base">
+                  {mark && <div className="mb-7 max-md:mb-5">{mark}</div>}
+                  <div className="relative mb-2.5 pr-16 text-lead font-semibold max-md:mb-1.5 max-md:pr-10">
                     {p.title}
                   </div>
-                  <div className="relative max-w-105 text-sm leading-[1.6] text-ink/55 max-[700px]:text-[13px]">
+                  <div className="relative max-w-105 text-small leading-[1.6] text-ink/55">
                     {p.desc}
                   </div>
 
                   {/* "Done to standard" carries its proof: the degree and the
                       tools, right under the claim they back up. */}
                   {i === 3 && (
-                    <div className="relative mt-7 border-t border-accent/12 pt-6 max-[700px]:mt-5 max-[700px]:pt-5">
-                      <div className="mb-3 font-mono text-[10px] tracking-[0.12em] text-ink/40 uppercase">
+                    <div className="relative mt-7 border-t border-accent/12 pt-6 max-md:mt-5 max-md:pt-5">
+                      <div className="mb-3 font-mono text-label tracking-[0.12em] text-ink/40 uppercase">
                         Backed by
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-accent">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-3.5 py-1.5 font-mono text-label tracking-wider text-accent">
                           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                           Computer Science degree
                         </span>
                         {TOOLS.map((tool) => (
                           <span
                             key={tool}
-                            className="rounded-full border border-accent/20 px-3 py-1.5 font-mono text-[11px] tracking-wider text-ink/60 transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent hover:bg-accent hover:text-bg"
+                            className="rounded-full border border-accent/20 px-3 py-1.5 font-mono text-label tracking-wider text-ink/60 transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent hover:bg-accent hover:text-bg"
                           >
                             {tool}
                           </span>
@@ -287,11 +287,11 @@ export default function About() {
             <div className={sectionLabel}>
               <span className="text-accent">03</span> — CURRENTLY
             </div>
-            <h2 className="m-0 mb-0! max-w-230 text-[clamp(30px,4.2vw,44px)] leading-[1.2] font-bold">
+            <h2 className="m-0 mb-0! max-w-230 text-display leading-[1.2] font-bold">
               Building my own ideas{" "}
               <span className="text-accent">and collaborating with people across fields.</span>
             </h2>
-            <p className="m-0 mt-5 max-w-230 text-base leading-[1.7] text-ink/62 max-[700px]:text-[15px]">
+            <p className="m-0 mt-5 max-w-230 text-body leading-[1.7] text-ink/62">
               From{" "}
               <Link href="/case-study/security-engineer-portfolio" className={inlineLink}>
                 security
@@ -315,8 +315,8 @@ export default function About() {
           </Reveal>
           {/* The three fields from the sentence above, as the real work. */}
           <Reveal
-            stagger={0.1}
-            className="mt-10 grid gap-5 min-[700px]:grid-cols-3 max-[700px]:mt-8 max-[700px]:gap-4"
+            stagger={0.08}
+            className="mt-10 grid gap-5 md:grid-cols-3 max-md:mt-8 max-md:gap-4"
           >
             {COLLABS.map((c) => {
               const body = (
@@ -325,17 +325,17 @@ export default function About() {
                     <span className={chromeDot} />
                     <span className={chromeDot} />
                     <span className={chromeDot} />
-                    <span className="ml-auto font-mono text-[10px] tracking-widest text-ink/45 uppercase transition-colors group-hover:text-accent">
+                    <span className="ml-auto font-mono text-label tracking-widest text-ink/45 uppercase transition-colors group-hover:text-accent">
                       {c.field}
                     </span>
                   </div>
-                  <div className="relative h-37.5 overflow-hidden border-x border-accent/15 max-[700px]:h-35">
+                  <div className="relative h-37.5 overflow-hidden border-x border-accent/15 max-md:h-35">
                     {c.img ? (
                       <ImageSlot
                         alt={c.name}
                         src={c.img}
                         objectFit="contain"
-                        sizes="(max-width: 700px) 90vw, 380px"
+                        sizes="(max-width: 767px) 90vw, 380px"
                         shape="rect"
                         className="h-full w-full"
                       />
@@ -344,22 +344,22 @@ export default function About() {
                         className="flex h-full flex-col items-center justify-center gap-3 bg-band bg-[radial-gradient(rgba(201,243,29,0.18)_1px,transparent_1.5px)]"
                         style={{ backgroundSize: "14px 14px" }}
                       >
-                        <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-bg/80 px-3 py-1 font-mono text-[10px] tracking-widest text-accent">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-bg/80 px-3 py-1 font-mono text-label tracking-widest text-accent">
                           <span className="relative flex h-1.5 w-1.5">
                             <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
                             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                           </span>
                           LIVE
                         </span>
-                        <span className="rounded bg-bg/80 px-2 py-0.5 font-mono text-xs text-ink/70">
+                        <span className="rounded bg-bg/80 px-2 py-0.5 font-mono text-label text-ink/70">
                           handshakers.vercel.app
                         </span>
                       </div>
                     )}
                   </div>
                   <div className="flex items-center justify-between gap-3 rounded-b-xl border border-t-0 border-accent/15 px-4 py-3.5">
-                    <span className="text-[15px] font-semibold">{c.name}</span>
-                    <span className="font-mono text-sm text-accent transition-transform duration-300 group-hover:translate-x-1">
+                    <span className="text-body font-semibold">{c.name}</span>
+                    <span className="font-mono text-small text-accent transition-transform duration-300 group-hover:translate-x-1">
                       {c.external ? "↗" : "→"}
                     </span>
                   </div>
@@ -380,7 +380,7 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="m-0 mt-14 max-w-160 border-l-2 border-accent pl-5 text-[17px] leading-[1.7] text-ink/62 max-[700px]:mt-10 max-[700px]:text-[15px]">
+            <p className="m-0 mt-14 max-w-160 border-l-2 border-accent pl-5 text-lead leading-[1.7] text-ink/62 max-md:mt-10">
               There isn&apos;t really an &quot;off the clock&quot; for me. What I read, the films I
               watch, the long walks, the articles I&apos;m working through — it all points the same
               way: to create, solve problems, and be of service.
@@ -392,7 +392,7 @@ export default function About() {
             (innerClassName "relative") but is clipped by the full-width
             section, so it fades out naturally instead of stopping in a hard
             vertical line where the 1200px box ends. */}
-        <Section className="overflow-hidden" innerClassName="relative pb-24 max-[700px]:pb-16">
+        <Section className="overflow-hidden" innerClassName="relative pb-24 max-md:pb-16">
           <div className="pointer-events-none absolute -top-25 left-[-10%] h-120 w-120 rounded-full bg-[radial-gradient(circle,rgba(140,210,60,0.14),transparent_70%)] blur-[50px]" />
           <Reveal className="relative">
             <div className={sectionLabel}>
@@ -401,18 +401,18 @@ export default function About() {
             <h2 className={sectionHeading}>
               Have an idea, or a <span className="text-accent">role to fill?</span>
             </h2>
-            <p className="m-0 flex items-center gap-2 text-[13px] text-ink/60">
+            <p className="m-0 flex items-center gap-2 text-small text-ink/60">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
               Open to client projects and full-time roles.
             </p>
             <Link
               href="/contact"
-              className="group mt-10 inline-flex items-center gap-3.5 text-inherit no-underline hover:opacity-80 max-[700px]:mt-8"
+              className="group mt-10 inline-flex items-center gap-3.5 text-inherit no-underline hover:opacity-80 max-md:mt-8"
             >
-              <span className={`${arrowCircleBase} h-13 w-13 text-lg max-[700px]:h-10 max-[700px]:w-10 max-[700px]:text-[15px]`}>
+              <span className={`${arrowCircleBase} h-13 w-13 text-lead max-md:h-10 max-md:w-10`}>
                 →
               </span>
-              <span className="font-mono text-[13px] tracking-[0.08em] text-ink">
+              <span className="font-mono text-small tracking-[0.08em] text-ink">
                 START A CONVERSATION
               </span>
             </Link>

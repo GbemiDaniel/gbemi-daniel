@@ -90,7 +90,7 @@ function Switch({ label, on, onChange }: { label: string; on: boolean; onChange:
       role="switch"
       aria-checked={on}
       onClick={() => onChange(!on)}
-      className="flex w-full cursor-pointer items-center justify-between gap-3 py-2 text-left font-mono text-[11px] tracking-[0.06em] text-ink/60 outline-none focus-visible:text-accent"
+      className="flex w-full cursor-pointer items-center justify-between gap-3 py-2 text-left font-mono text-label tracking-[0.06em] text-ink/60 outline-none focus-visible:text-accent"
     >
       {label}
       <span
@@ -109,7 +109,7 @@ function Switch({ label, on, onChange }: { label: string; on: boolean; onChange:
 function Chip({ label, on }: { label: string; on: boolean }) {
   return (
     <span
-      className="rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] transition-colors duration-200"
+      className="rounded-full border px-2.5 py-1 font-mono text-label tracking-[0.06em] transition-colors duration-200"
       style={{
         borderColor: on ? "#C9F31D" : "rgba(242,239,233,0.14)",
         background: on ? "rgba(201,243,29,0.12)" : "transparent",
@@ -147,7 +147,7 @@ function TimingChart() {
           style={{ left: `calc(76px + (100% - 76px) * ${MENU_ENTER_MS / CHART_MS})` }}
         />
         <div className="grid grid-cols-[64px_1fr] items-center gap-3">
-          <span className="font-mono text-[10px] tracking-[0.08em] text-ink/45">HOVER</span>
+          <span className="font-mono text-label tracking-[0.08em] text-ink/45">HOVER</span>
           <Bars
             letters={5}
             delay={(i) => i * HOVER_LETTER_MS}
@@ -157,7 +157,7 @@ function TimingChart() {
         </div>
         {MENU_ROWS.map((label, row) => (
           <div key={label} className="grid grid-cols-[64px_1fr] items-center gap-3">
-            <span className="font-mono text-[10px] tracking-[0.08em] text-ink/45">{label}</span>
+            <span className="font-mono text-label tracking-[0.08em] text-ink/45">{label}</span>
             <Bars
               letters={label.length}
               delay={(i) => MENU_OFFSET_MS + row * MENU_ROW_MS + i * MENU_LETTER_MS}
@@ -167,7 +167,7 @@ function TimingChart() {
           </div>
         ))}
       </div>
-      <div className="relative mt-3 ml-[76px] h-5 border-t border-white/8 font-mono text-[9px] text-ink/30">
+      <div className="relative mt-3 ml-[76px] h-5 border-t border-white/8 font-mono text-label text-ink/30">
         {[0, 250, 500, 750, 1000].map((ms) => (
           <span key={ms} className="absolute top-1 -translate-x-1/2" style={{ left: pct(ms) }}>
             {ms}
@@ -231,20 +231,20 @@ export default function TopbarDetail() {
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* HEADER */}
-        <section className="mx-auto max-w-[1200px] px-8 pt-10 pb-8 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-5">
-          <Link href="/lab" className="text-[13px] text-ink/50 no-underline hover:text-accent">
+        <section className="mx-auto max-w-[1200px] px-8 pt-10 pb-8 max-md:px-5 max-md:pt-5 max-md:pb-5">
+          <Link href="/lab" className="text-small text-ink/50 no-underline hover:text-accent">
             ← Lab
           </Link>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <h1 className="m-0 text-[clamp(22px,5.5vw,36px)] font-bold">TOPBAR</h1>
-            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-accent">
+            <h1 className="m-0 text-h2 font-bold">TOPBAR</h1>
+            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-accent">
               Interaction
             </span>
-            <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-ink/45">
+            <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-ink/45">
               Desktop
             </span>
           </div>
-          <p className="m-0 mt-3 max-w-[640px] text-sm leading-relaxed text-ink/60 max-[700px]:text-[13.5px]">
+          <p className="m-0 mt-3 max-w-[640px] text-small leading-relaxed text-ink/60">
             The nav this site runs on now — the rail&apos;s successor, pulled out to look at. It floats
             at the top, frosts once the page slides under it, and still answers everything in type:
             labels roll into a copy of themselves, and only Writing rolls into the serif of the writing
@@ -253,10 +253,10 @@ export default function TopbarDetail() {
         </section>
 
         {/* PHONE NOTICE — the piece is hover and keyboard focus; there's nothing to feel on touch */}
-        <section className="mx-auto max-w-[1200px] px-5 pb-6 min-[700px]:hidden">
+        <section className="mx-auto max-w-[1200px] px-5 pb-6 md:hidden">
           <div className="rounded-2xl border border-accent/15 bg-band p-5">
-            <div className="mb-2 font-mono text-[10px] tracking-[0.1em] text-accent">DESKTOP PIECE</div>
-            <p className="m-0 text-[13.5px] leading-relaxed text-ink/60">
+            <div className="mb-2 font-mono text-label tracking-[0.1em] text-accent">DESKTOP PIECE</div>
+            <p className="m-0 text-small leading-relaxed text-ink/60">
               The whole interaction is hover and keyboard focus, so there&apos;s nothing to feel on a
               phone. Open this page on a larger screen to play with it — the notes below still apply.
             </p>
@@ -264,7 +264,7 @@ export default function TopbarDetail() {
         </section>
 
         {/* WORKSHOP */}
-        <section className="mx-auto grid max-w-[1200px] gap-5 px-8 pb-8 max-[700px]:hidden">
+        <section className="mx-auto grid max-w-[1200px] gap-5 px-8 pb-8 max-md:hidden">
           <div
             ref={stageRef}
             className="relative h-[420px] overflow-hidden rounded-2xl border border-accent/12 bg-band"
@@ -272,45 +272,45 @@ export default function TopbarDetail() {
             <TopbarDemo xray={xray} timeScale={slow ? SLOW_MO : 1} onState={setState} />
           </div>
 
-          <div className="grid rounded-2xl border border-accent/12 bg-band min-[1000px]:grid-cols-[1.1fr_1fr_1.3fr]">
-            <div className="border-b border-accent/12 px-5 py-4 min-[1000px]:border-r min-[1000px]:border-b-0">
-              <div className="mb-3 font-mono text-[10px] tracking-[0.08em] text-ink/30">SURFACE</div>
+          <div className="grid rounded-2xl border border-accent/12 bg-band lg:grid-cols-[1.1fr_1fr_1.3fr]">
+            <div className="border-b border-accent/12 px-5 py-4 lg:border-r lg:border-b-0">
+              <div className="mb-3 font-mono text-label tracking-[0.08em] text-ink/30">SURFACE</div>
               <div className="flex flex-wrap gap-2">
                 <Chip label="flat" on={!state.floating} />
                 <Chip label="frosted" on={state.floating} />
               </div>
-              <div className="mt-4 mb-3 font-mono text-[10px] tracking-[0.08em] text-ink/30">WORK MENU</div>
+              <div className="mt-4 mb-3 font-mono text-label tracking-[0.08em] text-ink/30">WORK MENU</div>
               <div className="flex flex-wrap gap-2">
                 <Chip label="closed" on={state.menu === "closed"} />
                 <Chip label="entering" on={state.menu === "entering"} />
                 <Chip label="open" on={state.menu === "open"} />
               </div>
-              <div className="mt-4 mb-3 font-mono text-[10px] tracking-[0.08em] text-ink/30">HOVERING</div>
+              <div className="mt-4 mb-3 font-mono text-label tracking-[0.08em] text-ink/30">HOVERING</div>
               <Chip label={hovering ?? "—"} on={Boolean(hovering)} />
             </div>
 
-            <div className="border-b border-accent/12 px-5 py-3 min-[1000px]:border-r min-[1000px]:border-b-0">
+            <div className="border-b border-accent/12 px-5 py-3 lg:border-r lg:border-b-0">
               <Switch label={`SLOW MOTION ×${SLOW_MO}`} on={slow} onChange={setSlow} />
               <Switch label="X-RAY: MASKS + SURFACE" on={xray} onChange={setXray} />
               <div className="mt-3 flex flex-wrap gap-2 pb-1">
                 <button
                   type="button"
                   onClick={() => copy("prompt")}
-                  className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
+                  className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-label tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
                 >
                   {copied === "prompt" ? "Copied ✓" : "Copy prompt for devs"}
                 </button>
                 <button
                   type="button"
                   onClick={() => copy("code")}
-                  className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
+                  className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-label tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
                 >
                   {copied === "code" ? "Copied ✓" : "Copy code"}
                 </button>
               </div>
             </div>
 
-            <ul className="m-0 flex list-none flex-col gap-2 px-5 py-4 font-mono text-[11px] leading-relaxed text-ink/45">
+            <ul className="m-0 flex list-none flex-col gap-2 px-5 py-4 font-mono text-label leading-relaxed text-ink/45">
               <li>
                 <span className="text-ink/75">Scroll</span> the page under the bar — it frosts past{" "}
                 {FLOAT_AT_PX}px
@@ -332,12 +332,12 @@ export default function TopbarDetail() {
         </section>
 
         {/* TIMING */}
-        <section className="mx-auto max-w-[1200px] px-8 pb-8 max-[700px]:px-5">
-          <div className="rounded-2xl border border-accent/12 bg-band p-6 max-[700px]:p-4">
-            <div className="mb-1 font-mono text-[10px] tracking-[0.08em] text-ink/30">
+        <section className="mx-auto max-w-[1200px] px-8 pb-8 max-md:px-5">
+          <div className="rounded-2xl border border-accent/12 bg-band p-6 max-md:p-4">
+            <div className="mb-1 font-mono text-label tracking-[0.08em] text-ink/30">
               HOVER ROLL VS MENU CASCADE · ONE BAR PER LETTER
             </div>
-            <p className="m-0 mb-5 max-w-[620px] text-[13px] leading-relaxed text-ink/50">
+            <p className="m-0 mb-5 max-w-[620px] text-small leading-relaxed text-ink/50">
               Each letter&apos;s roll plotted from the CSS formula. A hover rolls a word in 16ms steps
               (top). When WORK&apos;s menu opens, items start 45ms apart and letters 14ms apart, so the
               list reads top-down. At {MENU_ENTER_MS}ms the menu flips to &ldquo;open&rdquo; and its
@@ -348,8 +348,8 @@ export default function TopbarDetail() {
         </section>
 
         {/* DECISIONS */}
-        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-[700px]:px-5 max-[700px]:pb-14">
-          <div className="mt-2 mb-4 font-mono text-[11px] tracking-[0.1em] text-ink/40">
+        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-md:px-5 max-md:pb-14">
+          <div className="mt-2 mb-4 font-mono text-label tracking-[0.1em] text-ink/40">
             <span className="text-accent">—</span> DECISIONS
           </div>
           <div
@@ -357,27 +357,27 @@ export default function TopbarDetail() {
             style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}
           >
             {DECISIONS.map((d) => (
-              <div key={d.kind} className="rounded-xl border border-accent/12 bg-band p-5 max-[700px]:p-4">
-                <div className="mb-2 font-mono text-[10px] tracking-[0.1em] text-accent">{d.kind}</div>
-                <p className="m-0 text-[13px] leading-relaxed text-ink/60">{d.body}</p>
+              <div key={d.kind} className="rounded-xl border border-accent/12 bg-band p-5 max-md:p-4">
+                <div className="mb-2 font-mono text-label tracking-[0.1em] text-accent">{d.kind}</div>
+                <p className="m-0 text-small leading-relaxed text-ink/60">{d.body}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 grid gap-4 min-[700px]:grid-cols-2">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {(
               [
                 ["DATA", DATA_TAGS],
                 ["STACK", STACK_TAGS],
               ] as const
             ).map(([kind, tags]) => (
-              <div key={kind} className="rounded-xl border border-accent/12 bg-band p-5 max-[700px]:p-4">
-                <div className="mb-3 font-mono text-[10px] tracking-[0.1em] text-accent">{kind}</div>
+              <div key={kind} className="rounded-xl border border-accent/12 bg-band p-5 max-md:p-4">
+                <div className="mb-3 font-mono text-label tracking-[0.1em] text-accent">{kind}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-[10px] text-ink/60"
+                      className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-label text-ink/60"
                     >
                       {tag}
                     </span>
@@ -387,18 +387,18 @@ export default function TopbarDetail() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-2 min-[700px]:hidden">
+          <div className="mt-6 flex flex-wrap gap-2 md:hidden">
             <button
               type="button"
               onClick={() => copy("prompt")}
-              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-accent"
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-label tracking-[0.06em] text-accent"
             >
               {copied === "prompt" ? "Copied ✓" : "Copy prompt for devs"}
             </button>
             <button
               type="button"
               onClick={() => copy("code")}
-              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-accent"
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-label tracking-[0.06em] text-accent"
             >
               {copied === "code" ? "Copied ✓" : "Copy code"}
             </button>

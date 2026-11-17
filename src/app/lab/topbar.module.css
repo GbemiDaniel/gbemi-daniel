@@ -125,18 +125,18 @@
 .mono,
 .roll[data-face="mono"] .back {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-label);
   letter-spacing: 0.12em;
 }
 .roll[data-face="serif"] .back {
   font-family: var(--font-serif-italic);
   font-style: italic;
-  font-size: 18px;
+  font-size: var(--text-lead);
   letter-spacing: 0.005em;
 }
 .sub .mono,
 .sub .roll[data-face="mono"] .back {
-  font-size: 11px;
+  font-size: var(--text-label);
 }
 
 .mono > span,

@@ -83,7 +83,7 @@ function Switch({ label, on, onChange }: { label: string; on: boolean; onChange:
       role="switch"
       aria-checked={on}
       onClick={() => onChange(!on)}
-      className="flex w-full cursor-pointer items-center justify-between gap-3 py-2 text-left font-mono text-[11px] tracking-[0.06em] text-ink/60 outline-none focus-visible:text-accent"
+      className="flex w-full cursor-pointer items-center justify-between gap-3 py-2 text-left font-mono text-label tracking-[0.06em] text-ink/60 outline-none focus-visible:text-accent"
     >
       {label}
       <span
@@ -102,7 +102,7 @@ function Switch({ label, on, onChange }: { label: string; on: boolean; onChange:
 function Chip({ label, on }: { label: string; on: boolean }) {
   return (
     <span
-      className="rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] transition-colors duration-200"
+      className="rounded-full border px-2.5 py-1 font-mono text-label tracking-[0.06em] transition-colors duration-200"
       style={{
         borderColor: on ? "#C9F31D" : "rgba(242,239,233,0.14)",
         background: on ? "rgba(201,243,29,0.12)" : "transparent",
@@ -126,7 +126,7 @@ function OpeningChart() {
         />
         {CHART_ROWS.map((label, row) => (
           <div key={label} className="grid grid-cols-[64px_1fr] items-center gap-3">
-            <span className="font-mono text-[10px] tracking-[0.08em] text-ink/45">{label}</span>
+            <span className="font-mono text-label tracking-[0.08em] text-ink/45">{label}</span>
             <div className="relative" style={{ height: label.length * 4 }}>
               {label.split("").map((_, i) => {
                 const delay = OPEN_OFFSET_MS + row * ROW_STEP_MS + i * LETTER_STEP_MS;
@@ -147,7 +147,7 @@ function OpeningChart() {
           </div>
         ))}
         <div className="grid grid-cols-[64px_1fr] items-center gap-3">
-          <span className="font-mono text-[10px] tracking-[0.08em] text-ink/30">HOVER</span>
+          <span className="font-mono text-label tracking-[0.08em] text-ink/30">HOVER</span>
           <div className="relative" style={{ height: 7 * 4 }}>
             {Array.from({ length: 7 }, (_, i) => (
               <span
@@ -164,7 +164,7 @@ function OpeningChart() {
           </div>
         </div>
       </div>
-      <div className="relative mt-3 ml-[76px] h-5 border-t border-white/8 font-mono text-[9px] text-ink/30">
+      <div className="relative mt-3 ml-[76px] h-5 border-t border-white/8 font-mono text-label text-ink/30">
         {[0, 250, 500, 750, 1000].map((ms) => (
           <span key={ms} className="absolute top-1 -translate-x-1/2" style={{ left: pct(ms) }}>
             {ms}
@@ -217,20 +217,20 @@ export default function RailDetail() {
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* HEADER */}
-        <section className="mx-auto max-w-[1200px] px-8 pt-10 pb-8 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-5">
-          <Link href="/lab" className="text-[13px] text-ink/50 no-underline hover:text-accent">
+        <section className="mx-auto max-w-[1200px] px-8 pt-10 pb-8 max-md:px-5 max-md:pt-5 max-md:pb-5">
+          <Link href="/lab" className="text-small text-ink/50 no-underline hover:text-accent">
             ← Lab
           </Link>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <h1 className="m-0 text-[clamp(22px,5.5vw,36px)] font-bold">RAIL</h1>
-            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-accent">
+            <h1 className="m-0 text-h2 font-bold">RAIL</h1>
+            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-accent">
               Interaction
             </span>
-            <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-ink/45">
+            <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-ink/45">
               Desktop
             </span>
           </div>
-          <p className="m-0 mt-3 max-w-[640px] text-sm leading-relaxed text-ink/60 max-[700px]:text-[13.5px]">
+          <p className="m-0 mt-3 max-w-[640px] text-small leading-relaxed text-ink/60">
             The sidebar this site actually runs on, pulled out to look at. It rests as a rail of
             numerals, floats open over the page instead of pushing it, and answers everything in type —
             labels roll from mono caps into the serif italic of the wordmark.
@@ -238,10 +238,10 @@ export default function RailDetail() {
         </section>
 
         {/* PHONE NOTICE — the piece is hover and keyboard focus; there's nothing to feel on touch */}
-        <section className="mx-auto max-w-[1200px] px-5 pb-6 min-[700px]:hidden">
+        <section className="mx-auto max-w-[1200px] px-5 pb-6 md:hidden">
           <div className="rounded-2xl border border-accent/15 bg-band p-5">
-            <div className="mb-2 font-mono text-[10px] tracking-[0.1em] text-accent">DESKTOP PIECE</div>
-            <p className="m-0 text-[13.5px] leading-relaxed text-ink/60">
+            <div className="mb-2 font-mono text-label tracking-[0.1em] text-accent">DESKTOP PIECE</div>
+            <p className="m-0 text-small leading-relaxed text-ink/60">
               The whole interaction is hover and keyboard focus, so there&apos;s nothing to feel on a
               phone. Open this page on a larger screen to play with it — the notes below still apply.
             </p>
@@ -249,7 +249,7 @@ export default function RailDetail() {
         </section>
 
         {/* WORKSHOP */}
-        <section className="mx-auto grid max-w-[1200px] gap-5 px-8 pb-8 max-[700px]:hidden min-[1000px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <section className="mx-auto grid max-w-[1200px] gap-5 px-8 pb-8 max-md:hidden lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <div
             ref={stageRef}
             className="relative h-[540px] overflow-hidden rounded-2xl border border-accent/12 bg-band"
@@ -259,13 +259,13 @@ export default function RailDetail() {
 
           <div className="flex flex-col rounded-2xl border border-accent/12 bg-band">
             <div className="border-b border-accent/12 px-5 py-4">
-              <div className="mb-3 font-mono text-[10px] tracking-[0.08em] text-ink/30">OPEN BECAUSE</div>
+              <div className="mb-3 font-mono text-label tracking-[0.08em] text-ink/30">OPEN BECAUSE</div>
               <div className="flex flex-wrap gap-2">
                 <Chip label="HOVER" on={state.hover} />
                 <Chip label="FOCUS" on={state.focus} />
                 <Chip label="PIN" on={state.pin} />
               </div>
-              <div className="mt-4 mb-3 font-mono text-[10px] tracking-[0.08em] text-ink/30">PHASE</div>
+              <div className="mt-4 mb-3 font-mono text-label tracking-[0.08em] text-ink/30">PHASE</div>
               <div className="flex flex-wrap gap-2">
                 <Chip label="closed" on={state.phase === "closed"} />
                 <Chip label="opening" on={state.phase === "opening"} />
@@ -278,7 +278,7 @@ export default function RailDetail() {
               <Switch label="X-RAY: MASKS + LAYOUT BOX" on={xray} onChange={setXray} />
             </div>
 
-            <ul className="m-0 flex list-none flex-col gap-2 px-5 py-4 font-mono text-[11px] leading-relaxed text-ink/45">
+            <ul className="m-0 flex list-none flex-col gap-2 px-5 py-4 font-mono text-label leading-relaxed text-ink/45">
               <li>
                 <span className="text-ink/75">Hover</span> the rail — opens after {OPEN_INTENT_MS}ms,
                 closes {CLOSE_GRACE_MS}ms after you leave
@@ -298,14 +298,14 @@ export default function RailDetail() {
               <button
                 type="button"
                 onClick={() => copy("prompt")}
-                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
+                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-label tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
               >
                 {copied === "prompt" ? "Copied ✓" : "Copy prompt for devs"}
               </button>
               <button
                 type="button"
                 onClick={() => copy("code")}
-                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
+                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-label tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
               >
                 {copied === "code" ? "Copied ✓" : "Copy code"}
               </button>
@@ -314,12 +314,12 @@ export default function RailDetail() {
         </section>
 
         {/* OPENING CASCADE */}
-        <section className="mx-auto max-w-[1200px] px-8 pb-8 max-[700px]:px-5">
-          <div className="rounded-2xl border border-accent/12 bg-band p-6 max-[700px]:p-4">
-            <div className="mb-1 font-mono text-[10px] tracking-[0.08em] text-ink/30">
+        <section className="mx-auto max-w-[1200px] px-8 pb-8 max-md:px-5">
+          <div className="rounded-2xl border border-accent/12 bg-band p-6 max-md:p-4">
+            <div className="mb-1 font-mono text-label tracking-[0.08em] text-ink/30">
               OPENING CASCADE · ONE BAR PER LETTER
             </div>
-            <p className="m-0 mb-5 max-w-[620px] text-[13px] leading-relaxed text-ink/50">
+            <p className="m-0 mb-5 max-w-[620px] text-small leading-relaxed text-ink/50">
               Each letter&apos;s roll plotted from the CSS formula. Rows start 50ms apart and letters 18ms
               apart, so the list reads top-down and every word reads left-to-right. At {OPENING_MS}ms the
               panel flips to &ldquo;open&rdquo; and hover rolls switch to their own quicker stagger (bottom).
@@ -329,8 +329,8 @@ export default function RailDetail() {
         </section>
 
         {/* DECISIONS */}
-        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-[700px]:px-5 max-[700px]:pb-14">
-          <div className="mt-2 mb-4 font-mono text-[11px] tracking-[0.1em] text-ink/40">
+        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-md:px-5 max-md:pb-14">
+          <div className="mt-2 mb-4 font-mono text-label tracking-[0.1em] text-ink/40">
             <span className="text-accent">—</span> DECISIONS
           </div>
           <div
@@ -338,27 +338,27 @@ export default function RailDetail() {
             style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}
           >
             {DECISIONS.map((d) => (
-              <div key={d.kind} className="rounded-xl border border-accent/12 bg-band p-5 max-[700px]:p-4">
-                <div className="mb-2 font-mono text-[10px] tracking-[0.1em] text-accent">{d.kind}</div>
-                <p className="m-0 text-[13px] leading-relaxed text-ink/60">{d.body}</p>
+              <div key={d.kind} className="rounded-xl border border-accent/12 bg-band p-5 max-md:p-4">
+                <div className="mb-2 font-mono text-label tracking-[0.1em] text-accent">{d.kind}</div>
+                <p className="m-0 text-small leading-relaxed text-ink/60">{d.body}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 grid gap-4 min-[700px]:grid-cols-2">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {(
               [
                 ["DATA", DATA_TAGS],
                 ["STACK", STACK_TAGS],
               ] as const
             ).map(([kind, tags]) => (
-              <div key={kind} className="rounded-xl border border-accent/12 bg-band p-5 max-[700px]:p-4">
-                <div className="mb-3 font-mono text-[10px] tracking-[0.1em] text-accent">{kind}</div>
+              <div key={kind} className="rounded-xl border border-accent/12 bg-band p-5 max-md:p-4">
+                <div className="mb-3 font-mono text-label tracking-[0.1em] text-accent">{kind}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-[10px] text-ink/60"
+                      className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-label text-ink/60"
                     >
                       {tag}
                     </span>
@@ -368,18 +368,18 @@ export default function RailDetail() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-2 min-[700px]:hidden">
+          <div className="mt-6 flex flex-wrap gap-2 md:hidden">
             <button
               type="button"
               onClick={() => copy("prompt")}
-              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-accent"
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-label tracking-[0.06em] text-accent"
             >
               {copied === "prompt" ? "Copied ✓" : "Copy prompt for devs"}
             </button>
             <button
               type="button"
               onClick={() => copy("code")}
-              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-[11px] tracking-[0.06em] text-accent"
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 font-mono text-label tracking-[0.06em] text-accent"
             >
               {copied === "code" ? "Copied ✓" : "Copy code"}
             </button>

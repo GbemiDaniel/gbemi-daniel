@@ -132,7 +132,7 @@ function Slider({
 }) {
   return (
     <label className="block">
-      <div className="mb-1 flex justify-between font-mono text-[10px] tracking-[0.06em] text-ink/45">
+      <div className="mb-1 flex justify-between font-mono text-label tracking-[0.06em] text-ink/45">
         <span>{label}</span>
         <span className="text-ink/70">{display}</span>
       </div>
@@ -143,7 +143,7 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-9 w-full cursor-pointer accent-accent max-[700px]:h-11"
+        className="h-9 w-full cursor-pointer accent-accent max-md:h-11"
       />
     </label>
   );
@@ -354,17 +354,17 @@ export default function DragRevealDetail() {
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* HEADER */}
-        <section className="mx-auto max-w-[1200px] px-8 pt-10 pb-8 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-5">
-          <Link href="/lab" className="text-[13px] text-ink/50 no-underline hover:text-accent">
+        <section className="mx-auto max-w-[1200px] px-8 pt-10 pb-8 max-md:px-5 max-md:pt-5 max-md:pb-5">
+          <Link href="/lab" className="text-small text-ink/50 no-underline hover:text-accent">
             ← Lab
           </Link>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <h1 className="m-0 text-[clamp(22px,5.5vw,36px)] font-bold">DRAG-TO-REVEAL</h1>
-            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-accent">
+            <h1 className="m-0 text-h2 font-bold">DRAG-TO-REVEAL</h1>
+            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-accent">
               Interaction
             </span>
           </div>
-          <p className="m-0 mt-3 max-w-[620px] text-sm leading-relaxed text-ink/60 max-[700px]:text-[13.5px]">
+          <p className="m-0 mt-3 max-w-[620px] text-small leading-relaxed text-ink/60">
             A cover you pull aside that overshoots, settles, and remembers which side it&apos;s on.
             The overshoot is the whole piece — so here it&apos;s plotted live, and every constant
             behind it is on a slider.
@@ -372,22 +372,22 @@ export default function DragRevealDetail() {
         </section>
 
         {/* WORKSHOP */}
-        <section className="mx-auto grid max-w-[1200px] gap-5 px-8 pb-8 max-[700px]:gap-4 max-[700px]:px-5 min-[900px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <section className="mx-auto grid max-w-[1200px] gap-5 px-8 pb-8 max-md:gap-4 max-md:px-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           {/* STAGE + PLOT */}
           <div className="overflow-hidden rounded-2xl border border-accent/12 bg-band">
-            <div className="relative flex h-[230px] items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(201,243,29,0.05),transparent_65%)] max-[700px]:h-[170px]">
-              <span className="absolute top-4 left-5 font-mono text-[10px] tracking-[0.08em] text-ink/30">
+            <div className="relative flex h-[230px] items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(201,243,29,0.05),transparent_65%)] max-md:h-[170px]">
+              <span className="absolute top-4 left-5 font-mono text-label tracking-[0.08em] text-ink/30">
                 LIVE
               </span>
               <DragRevealPreview size="lg" optionsRef={optionsRef} />
             </div>
 
-            <div className="border-t border-accent/12 px-5 pt-4 pb-5 max-[700px]:px-4">
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] tracking-[0.08em] text-ink/30">
+            <div className="border-t border-accent/12 px-5 pt-4 pb-5 max-md:px-4">
+              <div className="mb-2 flex items-center justify-between font-mono text-label tracking-[0.08em] text-ink/30">
                 <span>RELEASE → REST</span>
                 <span>{GRAPH_S}s</span>
               </div>
-              <div className="relative h-[170px] max-[700px]:h-[140px]">
+              <div className="relative h-[170px] max-md:h-[140px]">
                 <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
                 {(
                   [
@@ -397,7 +397,7 @@ export default function DragRevealDetail() {
                 ).map(([p, label]) => (
                   <span
                     key={label}
-                    className="pointer-events-none absolute right-0 -translate-y-full pb-0.5 font-mono text-[9px] tracking-[0.08em] text-ink/30"
+                    className="pointer-events-none absolute right-0 -translate-y-full pb-0.5 font-mono text-label tracking-[0.08em] text-ink/30"
                     style={{ top: `${(1 - (p - P_MIN) / (P_MAX - P_MIN)) * 100}%` }}
                   >
                     {label}
@@ -405,32 +405,32 @@ export default function DragRevealDetail() {
                 ))}
                 <div
                   ref={hintRef}
-                  className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-[11px] text-ink/40 transition-opacity duration-300"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-label text-ink/40 transition-opacity duration-300"
                 >
                   drag, flick, or grab it mid-bounce
                 </div>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-3 font-mono text-[10px] tracking-[0.06em] text-ink/40">
+              <div className="mt-3 grid grid-cols-3 gap-3 font-mono text-label tracking-[0.06em] text-ink/40">
                 <div>
                   OVERSHOOT
-                  <span ref={peakRef} className="mt-1 block text-[15px] text-accent">
+                  <span ref={peakRef} className="mt-1 block text-body text-accent">
                     —
                   </span>
                 </div>
                 <div>
                   SETTLED (±2%)
-                  <span ref={settleRef} className="mt-1 block text-[15px] text-ink/85">
+                  <span ref={settleRef} className="mt-1 block text-body text-ink/85">
                     —
                   </span>
                 </div>
                 <div>
                   LAST
-                  <span ref={modeRef} className="mt-1 block text-[11px] leading-snug text-ink/70">
+                  <span ref={modeRef} className="mt-1 block text-label leading-snug text-ink/70">
                     —
                   </span>
                 </div>
               </div>
-              <div className="mt-3 flex items-center gap-2 font-mono text-[10px] text-ink/35">
+              <div className="mt-3 flex items-center gap-2 font-mono text-label text-ink/35">
                 <span className="inline-block h-px w-4 border-t border-dashed border-ink/40" />
                 still-release prediction for the current spring
               </div>
@@ -439,10 +439,10 @@ export default function DragRevealDetail() {
 
           {/* CONTROLS */}
           <div className="flex flex-col rounded-2xl border border-accent/12 bg-band">
-            <div className="px-5 pt-4 font-mono text-[10px] tracking-[0.08em] text-ink/30 max-[700px]:px-4">
+            <div className="px-5 pt-4 font-mono text-label tracking-[0.08em] text-ink/30 max-md:px-4">
               TUNE
             </div>
-            <div className="flex flex-wrap gap-2 px-5 pt-3 max-[700px]:px-4">
+            <div className="flex flex-wrap gap-2 px-5 pt-3 max-md:px-4">
               {PRESETS.map((preset) => {
                 const on = activePreset === preset.id;
                 return (
@@ -451,7 +451,7 @@ export default function DragRevealDetail() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => tune({ k: preset.k, c: preset.c })}
-                    className="cursor-pointer rounded-full border px-3.5 py-2 font-mono max-[700px]:min-h-11 max-[700px]:px-4 text-[10px] tracking-[0.05em] transition-colors duration-200"
+                    className="cursor-pointer rounded-full border px-3.5 py-2 font-mono max-md:min-h-11 max-md:px-4 text-label tracking-[0.05em] transition-colors duration-200"
                     style={{
                       borderColor: on ? "#C9F31D" : "rgba(242,239,233,0.15)",
                       background: on ? "#C9F31D" : "transparent",
@@ -464,7 +464,7 @@ export default function DragRevealDetail() {
               })}
             </div>
 
-            <div className="flex flex-col gap-3 px-5 pt-4 max-[700px]:px-4">
+            <div className="flex flex-col gap-3 px-5 pt-4 max-md:px-4">
               <Slider
                 label="STIFFNESS  k"
                 value={k}
@@ -494,43 +494,43 @@ export default function DragRevealDetail() {
               />
             </div>
 
-            <div className="mx-5 mt-4 grid grid-cols-3 gap-3 rounded-xl border border-white/6 bg-white/[0.02] px-4 py-3 font-mono text-[10px] tracking-[0.06em] text-ink/40 max-[700px]:mx-4">
+            <div className="mx-5 mt-4 grid grid-cols-3 gap-3 rounded-xl border border-white/6 bg-white/[0.02] px-4 py-3 font-mono text-label tracking-[0.06em] text-ink/40 max-md:mx-4">
               <div>
                 ζ
-                <span className="mt-1 block text-[14px] text-ink/85">{th.zeta.toFixed(2)}</span>
+                <span className="mt-1 block text-small text-ink/85">{th.zeta.toFixed(2)}</span>
               </div>
               <div>
                 OVERSHOOT
-                <span className="mt-1 block text-[14px] text-ink/85">
+                <span className="mt-1 block text-small text-ink/85">
                   {(th.overshoot * 100).toFixed(0)}%
                 </span>
               </div>
               <div>
                 PERIOD
-                <span className="mt-1 block text-[14px] text-ink/85">
+                <span className="mt-1 block text-small text-ink/85">
                   {th.period ? th.period.toFixed(2) + "s" : "—"}
                 </span>
               </div>
             </div>
 
-            <p className="m-0 mx-5 mt-3 font-mono text-[10.5px] leading-relaxed text-ink/40 max-[700px]:mx-4">
+            <p className="m-0 mx-5 mt-3 font-mono text-label leading-relaxed text-ink/40 max-md:mx-4">
               {reduced
                 ? "Your system has reduced motion on — the spring is skipped and the cover snaps to rest. Turn it off to see the overshoot."
                 : "Reduced motion is off on this device. With it on, the cover snaps straight to rest and the plot shows a step."}
             </p>
 
-            <div className="mt-auto flex flex-wrap gap-2 border-t border-accent/12 px-5 py-4 max-[700px]:px-4">
+            <div className="mt-auto flex flex-wrap gap-2 border-t border-accent/12 px-5 py-4 max-md:px-4">
               <button
                 type="button"
                 onClick={() => copy("prompt")}
-                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-accent max-[700px]:min-h-11 transition-colors duration-200 hover:bg-accent/10"
+                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-label tracking-[0.06em] text-accent max-md:min-h-11 transition-colors duration-200 hover:bg-accent/10"
               >
                 {copied === "prompt" ? "Copied ✓" : "Copy prompt for devs"}
               </button>
               <button
                 type="button"
                 onClick={() => copy("code")}
-                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-accent max-[700px]:min-h-11 transition-colors duration-200 hover:bg-accent/10"
+                className="inline-flex cursor-pointer items-center rounded-full border border-accent/30 bg-transparent px-4 py-2.5 font-mono text-label tracking-[0.06em] text-accent max-md:min-h-11 transition-colors duration-200 hover:bg-accent/10"
               >
                 {copied === "code" ? "Copied ✓" : "Copy code"}
               </button>
@@ -539,8 +539,8 @@ export default function DragRevealDetail() {
         </section>
 
         {/* DECISIONS */}
-        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-[700px]:px-5 max-[700px]:pb-14">
-          <div className="mb-4 mt-6 font-mono text-[11px] tracking-[0.1em] text-ink/40">
+        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-md:px-5 max-md:pb-14">
+          <div className="mb-4 mt-6 font-mono text-label tracking-[0.1em] text-ink/40">
             <span className="text-accent">—</span> DECISIONS
           </div>
           <div
@@ -548,27 +548,27 @@ export default function DragRevealDetail() {
             style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}
           >
             {DECISIONS.map((d) => (
-              <div key={d.kind} className="rounded-xl border border-accent/12 bg-band p-5 max-[700px]:p-4">
-                <div className="mb-2 font-mono text-[10px] tracking-[0.1em] text-accent">{d.kind}</div>
-                <p className="m-0 text-[13px] leading-relaxed text-ink/60">{d.body}</p>
+              <div key={d.kind} className="rounded-xl border border-accent/12 bg-band p-5 max-md:p-4">
+                <div className="mb-2 font-mono text-label tracking-[0.1em] text-accent">{d.kind}</div>
+                <p className="m-0 text-small leading-relaxed text-ink/60">{d.body}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 grid gap-4 min-[700px]:grid-cols-2">
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {(
               [
                 ["DATA", DATA_TAGS],
                 ["STACK", STACK_TAGS],
               ] as const
             ).map(([kind, tags]) => (
-              <div key={kind} className="rounded-xl border border-accent/12 bg-band p-5 max-[700px]:p-4">
-                <div className="mb-3 font-mono text-[10px] tracking-[0.1em] text-accent">{kind}</div>
+              <div key={kind} className="rounded-xl border border-accent/12 bg-band p-5 max-md:p-4">
+                <div className="mb-3 font-mono text-label tracking-[0.1em] text-accent">{kind}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-[10px] text-ink/60"
+                      className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-label text-ink/60"
                     >
                       {tag}
                     </span>

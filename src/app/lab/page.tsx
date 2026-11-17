@@ -32,7 +32,7 @@ type Card = {
   detailHref?: string;
   /** Hover/pointer pieces that mean nothing on a phone. The card still shows
    *  on mobile (tagged "Desktop") so visitors know it exists; only the
-   *  modal's live demo swaps for a short notice below 700px. */
+   *  modal's live demo swaps for a short notice below 768px. */
   desktopOnly?: boolean;
 };
 
@@ -125,23 +125,23 @@ export default function Lab() {
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* HEADER */}
-        <section className="mx-auto max-w-[1200px] px-8 pt-16 pb-12 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-8">
-          <div className="mb-4 font-mono text-xs tracking-[0.1em] text-ink/40 max-[700px]:mb-3">
+        <section className="mx-auto max-w-[1200px] px-8 pt-16 pb-12 max-md:px-5 max-md:pt-5 max-md:pb-8">
+          <div className="mb-4 font-mono text-label tracking-[0.1em] text-ink/40 max-md:mb-3">
             <span className="text-accent">05</span> — LAB
           </div>
-          <h1 className="m-0 mb-4 max-w-[640px] text-[clamp(26px,6.5vw,44px)] leading-[1.15] font-bold max-[700px]:mb-3">
+          <h1 className="m-0 mb-4 max-w-[640px] text-display leading-[1.15] font-bold max-md:mb-3">
             A notebook of interfaces, <span className="text-accent">mid-thought.</span>
           </h1>
-          <p className="m-0 max-w-[560px] text-[15px] leading-relaxed text-ink/60 max-[700px]:text-[13.5px]">
+          <p className="m-0 max-w-[560px] text-body leading-relaxed text-ink/60">
             Small components, interaction studies, and design-system experiments — some
             finished, some just proof a hunch works. Click any card to open it up.
           </p>
         </section>
 
         {/* GRID */}
-        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-[700px]:px-5 max-[700px]:pb-14">
+        <section className="mx-auto max-w-[1200px] px-8 pb-24 max-md:px-5 max-md:pb-14">
           <div
-            className="grid gap-6 max-[700px]:gap-4"
+            className="grid gap-6 max-md:gap-4"
             style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}
           >
             {CARDS.map((card) => {
@@ -167,27 +167,27 @@ export default function Lab() {
                   }}
                 >
                   <div
-                    className={`relative flex h-[170px] items-center justify-center border-b border-accent/10 max-[700px]:h-[120px] ${card.noPadding ? "overflow-hidden" : ""}`}
+                    className={`relative flex h-[170px] items-center justify-center border-b border-accent/10 max-md:h-[120px] ${card.noPadding ? "overflow-hidden" : ""}`}
                   >
                     <card.Preview size="sm" />
                   </div>
-                  <div className="p-5 max-[700px]:p-4">
-                    <div className="mb-2 flex items-center justify-between gap-2 max-[700px]:mb-1.5">
-                      <span className="text-base font-bold max-[700px]:text-[14px]">
+                  <div className="p-5 max-md:p-4">
+                    <div className="mb-2 flex items-center justify-between gap-2 max-md:mb-1.5">
+                      <span className="text-body font-bold">
                         {card.codename}
                       </span>
                       <div className="flex shrink-0 items-center gap-1.5">
-                        <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-accent">
+                        <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-accent">
                           {card.tag}
                         </span>
                         {card.desktopOnly && (
-                          <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-ink/45">
+                          <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-ink/45">
                             Desktop
                           </span>
                         )}
                       </div>
                     </div>
-                    <p className="m-0 text-[13px] leading-[1.5] text-ink/55 max-[700px]:line-clamp-2 max-[700px]:text-[12px]">
+                    <p className="m-0 text-small leading-[1.5] text-ink/55 max-md:line-clamp-2">
                       {card.desc}
                     </p>
                   </div>
@@ -211,7 +211,7 @@ export default function Lab() {
             className={`w-full max-w-[680px] overflow-hidden rounded-[18px] border border-accent/25 bg-bg ${styles.modalIn}`}
           >
             <div className="flex items-center justify-between border-b border-accent/12 bg-band px-5 py-4">
-              <span className="font-mono text-[11px] tracking-[0.08em] text-ink/40">
+              <span className="font-mono text-label tracking-[0.08em] text-ink/40">
                 LAB_FILE — {selectedCard.codename}
               </span>
               <span
@@ -220,26 +220,26 @@ export default function Lab() {
                 tabIndex={0}
                 role="button"
                 aria-label="Close"
-                className="cursor-pointer text-base leading-none text-ink/50 outline-none hover:text-accent focus-visible:text-accent"
+                className="cursor-pointer text-body leading-none text-ink/50 outline-none hover:text-accent focus-visible:text-accent"
               >
                 ×
               </span>
             </div>
-            <div className="relative flex h-[280px] items-center justify-center overflow-hidden border-b border-accent/10 max-[700px]:h-[180px]">
+            <div className="relative flex h-[280px] items-center justify-center overflow-hidden border-b border-accent/10 max-md:h-[180px]">
               {selectedCard.desktopOnly ? (
                 <>
-                  {/* Live demo at 700px+; below it, the same "nothing to feel on a
+                  {/* Live demo at 768px+; below it, the same "nothing to feel on a
                       phone" notice the piece's own /lab-detail page shows instead
                       — a CSS-only split, so there's no flash of the wrong one
                       before hydration. */}
-                  <div className="hidden h-full w-full items-center justify-center min-[700px]:flex">
+                  <div className="hidden h-full w-full items-center justify-center md:flex">
                     <selectedCard.Preview size="lg" />
                   </div>
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-6 text-center min-[700px]:hidden">
-                    <div className="font-mono text-[10px] tracking-[0.1em] text-accent">
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-6 text-center md:hidden">
+                    <div className="font-mono text-label tracking-[0.1em] text-accent">
                       DESKTOP PIECE
                     </div>
-                    <p className="m-0 text-[12.5px] leading-relaxed text-ink/55">
+                    <p className="m-0 text-label leading-relaxed text-ink/55">
                       Hover + keyboard driven — nothing to feel on a phone. The write-up and code
                       below still work.
                     </p>
@@ -249,28 +249,28 @@ export default function Lab() {
                 <selectedCard.Preview size="lg" />
               )}
             </div>
-            <div className="p-7 max-[700px]:p-4">
-              <div className="mb-2.5 flex items-start justify-between gap-4 max-[700px]:mb-1.5">
-                <h3 className="m-0 text-[22px] font-bold max-[700px]:text-[17px]">
+            <div className="p-7 max-md:p-4">
+              <div className="mb-2.5 flex items-start justify-between gap-4 max-md:mb-1.5">
+                <h3 className="m-0 text-h3 font-bold">
                   {selectedCard.codename}
                 </h3>
                 <div className="flex shrink-0 items-center gap-1.5">
-                  <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-accent">
+                  <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-accent">
                     {selectedCard.tag}
                   </span>
                   {selectedCard.desktopOnly && (
-                    <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-[10px] tracking-[0.05em] text-ink/45">
+                    <span className="rounded-full border border-ink/15 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-ink/45">
                       Desktop
                     </span>
                   )}
                 </div>
               </div>
-              <p className="m-0 text-sm leading-relaxed text-ink/60">{selectedCard.desc}</p>
+              <p className="m-0 text-small leading-relaxed text-ink/60">{selectedCard.desc}</p>
               {selectedCard.detailHref && (
                 <div>
                   <Link
                     href={selectedCard.detailHref}
-                    className="mt-4 inline-flex items-center gap-2 text-[13px] text-accent no-underline hover:underline"
+                    className="mt-4 inline-flex items-center gap-2 text-small text-accent no-underline hover:underline"
                   >
                     Open full breakdown →
                   </Link>
@@ -280,7 +280,7 @@ export default function Lab() {
                 <button
                   type="button"
                   onClick={() => copy("prompt")}
-                  className="mt-4 mr-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/30 bg-transparent px-4 py-2 font-mono text-[11px] tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
+                  className="mt-4 mr-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/30 bg-transparent px-4 py-2 font-mono text-label tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
                 >
                   {copied === "prompt" ? "Copied ✓" : "Copy prompt for devs"}
                 </button>
@@ -289,12 +289,12 @@ export default function Lab() {
                 <button
                   type="button"
                   onClick={() => copy("code")}
-                  className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/30 bg-transparent px-4 py-2 font-mono text-[11px] tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
+                  className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/30 bg-transparent px-4 py-2 font-mono text-label tracking-[0.06em] text-accent transition-colors duration-200 hover:bg-accent/10"
                 >
                   {copied === "code" ? "Copied ✓" : "Copy code"}
                 </button>
               )}
-              <div className="mt-5 border-t border-white/8 pt-4 font-mono text-[11px] text-ink/35">
+              <div className="mt-5 border-t border-white/8 pt-4 font-mono text-label text-ink/35">
                 status: experimental — not yet shipped
               </div>
             </div>

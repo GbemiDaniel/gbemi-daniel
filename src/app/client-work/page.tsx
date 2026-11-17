@@ -80,13 +80,13 @@ export default function ClientWork() {
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* HEADER */}
-        <section className="relative mx-auto max-w-[1200px] overflow-hidden px-8 pt-16 pb-10 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-6">
-          <Link href="/work" className="text-[13px] text-ink/50 no-underline hover:text-accent">
+        <section className="relative mx-auto max-w-[1200px] overflow-hidden px-8 pt-16 pb-10 max-md:px-5 max-md:pt-5 max-md:pb-6">
+          <Link href="/work" className="text-small text-ink/50 no-underline hover:text-accent">
             ← Back to work
           </Link>
           <div className="mt-6 mb-4 overflow-hidden">
             <div
-              className={`${styles.curtainRise} inline-block font-mono text-xs tracking-[0.1em] text-ink/40`}
+              className={`${styles.curtainRise} inline-block font-mono text-label tracking-[0.1em] text-ink/40`}
               style={{ animationDuration: "0.7s" }}
             >
               <span className="text-accent">01</span> — COLLABORATIONS
@@ -94,7 +94,7 @@ export default function ClientWork() {
           </div>
           <div className="overflow-hidden">
             <h1
-              className={`${styles.curtainRise} m-0 mb-3 text-[clamp(28px,4.2vw,44px)] leading-[1.15] font-bold`}
+              className={`${styles.curtainRise} m-0 mb-3 text-display leading-[1.15] font-bold`}
               style={{ animationDuration: "0.8s", animationDelay: "0.08s" }}
             >
               Delivered. Shipped. <span className="text-accent">Still in production.</span>
@@ -102,7 +102,7 @@ export default function ClientWork() {
           </div>
           <div className="overflow-hidden">
             <p
-              className={`${styles.curtainRise} m-0 max-w-[560px] text-[15px] text-ink/55`}
+              className={`${styles.curtainRise} m-0 max-w-[560px] text-body text-ink/55`}
               style={{ animationDuration: "0.8s", animationDelay: "0.16s" }}
             >
               Not solo work. Every one of these meant teaming up with someone who knows their
@@ -112,7 +112,7 @@ export default function ClientWork() {
         </section>
 
         {/* GRID */}
-        <section className="mx-auto max-w-[1200px] px-8 pt-2 pb-24 max-[700px]:px-5 max-[700px]:pb-16">
+        <section className="mx-auto max-w-[1200px] px-8 pt-2 pb-24 max-md:px-5 max-md:pb-16">
           <ClientWorkGrid projects={PROJECTS} />
         </section>
 

@@ -62,25 +62,25 @@ export default function JargonTranslator() {
         ))}
       </ul>
 
-      <div aria-hidden className="relative h-[210px] max-[700px]:h-[190px]">
+      <div aria-hidden className="relative h-[210px] max-md:h-[190px]">
         {PAIRS.map((p, i) => {
           const on = i === index;
           return (
             <div
               key={p.jargon}
-              className={`absolute inset-0 flex flex-col justify-center gap-4 px-7 transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] max-[700px]:px-5 ${
+              className={`absolute inset-0 flex flex-col justify-center gap-4 px-7 transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] max-md:px-5 ${
                 on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
               }`}
             >
-              <div className="font-mono text-[13px] text-ink/35 max-[700px]:text-xs">
+              <div className="font-mono text-small text-ink/35">
                 <span className="text-accent/60">$</span>{" "}
                 <span className="line-through decoration-accent/60 decoration-[1.5px]">
                   {p.jargon}
                 </span>
               </div>
               <div className="flex items-start gap-3">
-                <span className="mt-1 font-mono text-sm text-accent">→</span>
-                <span className="text-[clamp(19px,2vw,24px)] leading-snug font-semibold text-ink">
+                <span className="mt-1 font-mono text-small text-accent">→</span>
+                <span className="text-h2 leading-snug font-semibold text-ink">
                   {p.plain}
                 </span>
               </div>

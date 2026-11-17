@@ -67,7 +67,7 @@ const NAV_LINKS: NavLink[] = [
 export const NAV_CLEARANCE = 84;
 
 const skipLinkClass =
-  "fixed left-[-9999px] top-0 z-[300] rounded-br-lg bg-accent px-[18px] py-2.5 font-grotesk text-[13px] font-bold text-bg focus:left-0";
+  "fixed left-[-9999px] top-0 z-[300] rounded-br-lg bg-accent px-[18px] py-2.5 font-grotesk text-small font-bold text-bg focus:left-0";
 
 // Every page mounts its own <Nav/>, so component state alone would snap the
 // tree shut on each navigation. This outlives those remounts but not a full
@@ -389,7 +389,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
     <nav
       ref={navRef}
       aria-label="Primary"
-      className={`${styles.bar} fixed inset-x-0 top-4 z-[90] hidden px-4 font-grotesk min-[700px]:block`}
+      className={`${styles.bar} fixed inset-x-0 top-4 z-[90] hidden px-4 font-grotesk md:block`}
       data-floating={floating || undefined}
     >
       {/* 1168 wide with 16px padding puts the brand and Résumé exactly on the
@@ -409,7 +409,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
 
             <div
               data-fx="list"
-              className={`${styles.list} relative flex items-center gap-6 min-[1000px]:gap-7`}
+              className={`${styles.list} relative flex items-center gap-6 lg:gap-7`}
             >
               {NAV_LINKS.map((link) => {
                 if (link.children) {
@@ -436,7 +436,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
           {/* Socials drop out below 1100px (they're in the footer too) so
               the three columns never collide on small laptops/tablets. */}
           <div className="flex items-center gap-5 justify-self-end">
-            <div className="hidden gap-2 min-[1100px]:flex">
+            <div className="hidden gap-2 lg:flex">
               <SocialIcon network="github" size={32} />
               <SocialIcon network="x" size={32} />
               <SocialIcon network="linkedin" size={32} />
@@ -476,7 +476,7 @@ function MobileNavChildren({
             key={child.href}
             href={child.href}
             onClick={onNavigate}
-            className={`relative py-1.5 pl-3 font-mono text-[12px] tracking-[0.08em] uppercase no-underline transition-colors duration-200 ${
+            className={`relative py-1.5 pl-3 font-mono text-label tracking-[0.08em] uppercase no-underline transition-colors duration-200 ${
               childActive ? "text-accent" : "text-ink/45 active:text-ink/70"
             }`}
           >
@@ -534,7 +534,7 @@ function MobileNavLinks({ pathname, onNavigate }: { pathname: string; onNavigate
               <Link
                 href={link.href}
                 onClick={onNavigate}
-                className={`relative flex flex-1 items-baseline gap-3 py-4 pl-5 font-mono text-[13px] tracking-[0.08em] no-underline outline-none transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:text-accent ${
+                className={`relative flex flex-1 items-baseline gap-3 py-4 pl-5 font-mono text-small tracking-[0.08em] no-underline outline-none transition-colors duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:text-accent ${
                   hasChildren ? "pr-2" : "pr-5"
                 } ${active ? "text-accent" : "text-ink/55 active:text-ink"}`}
               >
@@ -544,7 +544,7 @@ function MobileNavLinks({ pathname, onNavigate }: { pathname: string; onNavigate
                     active ? "scale-y-100" : "scale-y-0"
                   }`}
                 />
-                <span className={`text-[10px] tabular-nums ${active ? "text-accent/70" : "text-ink/25"}`}>
+                <span className={`text-label tabular-nums ${active ? "text-accent/70" : "text-ink/25"}`}>
                   0{i + 1}
                 </span>
                 <span>{link.label}</span>
@@ -602,7 +602,7 @@ function FooterGroup() {
       </div>
       <Link
         href="/resume"
-        className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-accent/70 hover:text-accent hover:underline"
+        className="flex items-center gap-1.5 font-mono text-label tracking-[0.08em] text-accent/70 hover:text-accent hover:underline"
       >
         RÉSUMÉ →
       </Link>
@@ -616,7 +616,7 @@ export default function Nav() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 700) setMenuOpen(false);
+      if (window.innerWidth >= 768) setMenuOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -639,7 +639,7 @@ export default function Nav() {
       {/* Mobile: fixed top bar + dropdown menu. Shown/hidden by CSS alone
           (not the isMobile JS state) so there's no flash of the desktop
           sidebar on first paint before the resize effect runs. */}
-      <div className="fixed inset-x-0 top-0 z-[200] hidden flex-col items-stretch border-b border-accent/12 bg-bg font-grotesk max-[700px]:flex">
+      <div className="fixed inset-x-0 top-0 z-[200] hidden flex-col items-stretch border-b border-accent/12 bg-bg font-grotesk max-md:flex">
         <div className="flex w-full items-center justify-between px-5 py-3">
           <BrandMark isMobile />
           <button

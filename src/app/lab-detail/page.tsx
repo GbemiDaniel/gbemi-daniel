@@ -28,10 +28,10 @@ function NodeCard({
       className="relative shrink-0 rounded-[10px] border border-accent/20 bg-white/3 p-3.5 backdrop-blur-md"
       style={{ marginLeft: indent, width: cardWidth }}
     >
-      <div className="mb-2 font-mono text-[9px] tracking-[0.1em] text-accent">{node.kind}</div>
+      <div className="mb-2 font-mono text-label tracking-[0.1em] text-accent">{node.kind}</div>
 
       {node.type === "text" && (
-        <div className="font-mono text-[11px] leading-[1.5] text-ink/70">{node.body}</div>
+        <div className="font-mono text-label leading-[1.5] text-ink/70">{node.body}</div>
       )}
 
       {node.type === "toggles" && (
@@ -51,7 +51,7 @@ function NodeCard({
                 />
               </span>
               <span
-                className="font-mono text-[11px]"
+                className="font-mono text-label"
                 style={{ color: item.on ? "rgba(242,239,233,0.7)" : "rgba(242,239,233,0.4)" }}
               >
                 {item.label}
@@ -66,7 +66,7 @@ function NodeCard({
           {node.items.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-ink/15 px-2 py-[3px] font-mono text-[10px] text-ink/60"
+              className="rounded-full border border-ink/15 px-2 py-[3px] font-mono text-label text-ink/60"
             >
               {tag}
             </span>
@@ -86,7 +86,7 @@ function NodeCard({
                 }}
               />
               <span
-                className="font-mono text-[9px]"
+                className="font-mono text-label"
                 style={{ color: v.final ? "#C9F31D" : "rgba(242,239,233,0.35)" }}
               >
                 {v.label}
@@ -156,7 +156,7 @@ export default function LabDetail() {
   useEffect(() => {
     const updateBp = () => {
       const w = window.innerWidth;
-      setBp(w < 700 ? "mobile" : w < 1100 ? "tablet" : "desktop");
+      setBp(w < 768 ? "mobile" : w < 1024 ? "tablet" : "desktop");
     };
     updateBp();
     window.addEventListener("resize", updateBp);
@@ -185,17 +185,17 @@ export default function LabDetail() {
 
       <div id="main-content" className="min-w-0 flex-1">
         {/* HEADER */}
-        <section className="mx-auto max-w-300 px-8 pt-8 pb-6 max-[700px]:px-5 max-[700px]:pt-5">
-          <Link href="/lab" className="text-[13px] text-ink/50 no-underline hover:text-accent">
+        <section className="mx-auto max-w-300 px-8 pt-8 pb-6 max-md:px-5 max-md:pt-5">
+          <Link href="/lab" className="text-small text-ink/50 no-underline hover:text-accent">
             ← Lab
           </Link>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <h1 className="m-0 text-[clamp(22px,3.6vw,36px)] font-bold">ORBIT</h1>
-            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-[9px] tracking-[0.05em] text-accent">
+            <h1 className="m-0 text-h2 font-bold">ORBIT</h1>
+            <span className="rounded-full border border-accent/30 px-2.5 py-[3px] font-mono text-label tracking-[0.05em] text-accent">
               Interaction
             </span>
           </div>
-          <p className="m-0 mt-2 max-w-[600px] text-sm text-ink/55">
+          <p className="m-0 mt-2 max-w-[600px] text-small text-ink/55">
             {descExpanded
               ? "A satellite element that tracks a fixed anchor, built for cursor-follow menus that shouldn't feel laggy — decoupled from scroll, driven entirely by a CSS animation loop instead of a JS tick. "
               : "A satellite element that tracks a fixed anchor, built for cursor-follow menus... "}
@@ -213,7 +213,7 @@ export default function LabDetail() {
           <div className="mx-auto flex max-w-[1400px] gap-2 px-6 pb-4">
             <span
               onClick={() => setActiveTab("process")}
-              className="flex-1 cursor-pointer rounded-lg border border-accent/20 py-2.5 text-center font-mono text-[11px] tracking-[0.05em]"
+              className="flex-1 cursor-pointer rounded-lg border border-accent/20 py-2.5 text-center font-mono text-label tracking-[0.05em]"
               style={{
                 background: activeTab === "process" ? "#C9F31D" : "transparent",
                 color: activeTab === "process" ? "#120E17" : "rgba(242,239,233,0.6)",
@@ -223,7 +223,7 @@ export default function LabDetail() {
             </span>
             <span
               onClick={() => setActiveTab("live")}
-              className="ml-2 flex-1 cursor-pointer rounded-lg border border-accent/20 py-2.5 text-center font-mono text-[11px] tracking-[0.05em]"
+              className="ml-2 flex-1 cursor-pointer rounded-lg border border-accent/20 py-2.5 text-center font-mono text-label tracking-[0.05em]"
               style={{
                 background: activeTab === "live" ? "#C9F31D" : "transparent",
                 color: activeTab === "live" ? "#120E17" : "rgba(242,239,233,0.6)",
@@ -235,12 +235,12 @@ export default function LabDetail() {
         )}
 
         {/* WORKSHOP */}
-        <section className="mx-auto flex max-w-300 flex-wrap items-stretch gap-5 px-8 pb-24 max-[700px]:px-6">
+        <section className="mx-auto flex max-w-300 flex-wrap items-stretch gap-5 px-8 pb-24 max-md:px-6">
           {/* LEFT: PROCESS CANVAS */}
           {showProcess && (
             <div className="flex min-w-[280px] flex-1 basis-[340px] flex-col overflow-hidden rounded-2xl border border-accent/12 bg-band">
               <div className="flex items-center justify-between px-4.5 pt-4 pb-1">
-                <span className="font-mono text-[10px] tracking-[0.08em] text-ink/30">
+                <span className="font-mono text-label tracking-[0.08em] text-ink/30">
                   PROCESS
                 </span>
                 <div className="flex gap-1.5">
@@ -248,7 +248,7 @@ export default function LabDetail() {
                     <span
                       key={n}
                       onClick={() => setNodeSetSize(n)}
-                      className="cursor-pointer rounded-full px-2 py-[3px] font-mono text-[9px]"
+                      className="cursor-pointer rounded-full px-2 py-[3px] font-mono text-label"
                       style={{
                         border: `1px solid ${nodeSetSize === n ? "#C9F31D" : "rgba(242,239,233,0.15)"}`,
                         color: nodeSetSize === n ? "#C9F31D" : "rgba(242,239,233,0.4)",
@@ -305,10 +305,10 @@ export default function LabDetail() {
           {/* RIGHT: LIVE STAGE */}
           {showLive && (
             <div className="flex min-w-[280px] flex-1 basis-[460px] flex-col overflow-hidden rounded-2xl border border-accent/12 bg-band">
-              <div className="relative flex min-h-[280px] items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(201,243,29,0.05),transparent_65%)] py-8 max-[700px]:min-h-[200px] max-[700px]:py-5">
+              <div className="relative flex min-h-[280px] items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(201,243,29,0.05),transparent_65%)] py-8 max-md:min-h-[200px] max-md:py-5">
                 <div className="absolute top-4 left-5 flex items-center gap-2.5">
-                  <span className="text-[13px] font-bold">ORBIT</span>
-                  <span className="rounded-full border border-accent/30 px-2 py-0.5 font-mono text-[9px] tracking-[0.05em] text-accent">
+                  <span className="text-small font-bold">ORBIT</span>
+                  <span className="rounded-full border border-accent/30 px-2 py-0.5 font-mono text-label tracking-[0.05em] text-accent">
                     Interaction
                   </span>
                 </div>
@@ -331,7 +331,7 @@ export default function LabDetail() {
               {/* CONTROL STRIP */}
               <div className="flex flex-wrap gap-5.5 border-t border-accent/12 px-5 py-4.5">
                 <div className="min-w-[140px] basis-full">
-                  <div className="mb-2 flex justify-between font-mono text-[10px] tracking-[0.06em] text-ink/45">
+                  <div className="mb-2 flex justify-between font-mono text-label tracking-[0.06em] text-ink/45">
                     <span>SPEED</span>
                     <span>{speed}/10</span>
                   </div>
@@ -345,13 +345,13 @@ export default function LabDetail() {
                   />
                 </div>
                 <div className="min-w-[140px] basis-full">
-                  <div className="mb-2 font-mono text-[10px] tracking-[0.06em] text-ink/45">
+                  <div className="mb-2 font-mono text-label tracking-[0.06em] text-ink/45">
                     RADIUS
                   </div>
                   <div className="flex overflow-hidden rounded-full border border-accent/20">
                     <span
                       onClick={() => setRadius("tight")}
-                      className="flex-1 cursor-pointer py-2 text-center font-mono text-[10px] transition-colors duration-200"
+                      className="flex-1 cursor-pointer py-2 text-center font-mono text-label transition-colors duration-200"
                       style={{
                         background: wide ? "transparent" : "#C9F31D",
                         color: wide ? "rgba(242,239,233,0.5)" : "#120E17",
@@ -361,7 +361,7 @@ export default function LabDetail() {
                     </span>
                     <span
                       onClick={() => setRadius("wide")}
-                      className="flex-1 cursor-pointer py-2 text-center font-mono text-[10px] transition-colors duration-200"
+                      className="flex-1 cursor-pointer py-2 text-center font-mono text-label transition-colors duration-200"
                       style={{
                         background: wide ? "#C9F31D" : "transparent",
                         color: wide ? "#120E17" : "rgba(242,239,233,0.5)",
@@ -372,7 +372,7 @@ export default function LabDetail() {
                   </div>
                 </div>
                 <div className="min-w-[140px] basis-full">
-                  <div className="mb-2 flex justify-between font-mono text-[10px] tracking-[0.06em] text-ink/45">
+                  <div className="mb-2 flex justify-between font-mono text-label tracking-[0.06em] text-ink/45">
                     <span>GLOW</span>
                     <span>{glow}/10</span>
                   </div>

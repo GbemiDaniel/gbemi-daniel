@@ -22,7 +22,7 @@ export default function ClientWorkGrid({ projects }: { projects: Project[] }) {
   return (
     <Reveal
       stagger={0.08}
-      className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-7 max-[700px]:gap-5"
+      className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-7 max-md:gap-5"
     >
       {projects.map((p) => (
         <ProjectCard

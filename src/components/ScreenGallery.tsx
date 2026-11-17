@@ -139,7 +139,7 @@ export default function ScreenGallery({
         type="button"
         onClick={() => switchDevice(value)}
         aria-pressed={on}
-        className={`flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] uppercase outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-accent ${
+        className={`flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-label tracking-[0.08em] uppercase outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-accent ${
           on ? "bg-accent/12 text-accent" : "text-ink/45 hover:text-ink/80"
         }`}
       >
@@ -183,7 +183,7 @@ export default function ScreenGallery({
         onTouchEnd={onTouchEnd}
         className={`relative h-[480px] overflow-hidden border border-accent/15 bg-band transition-[height] duration-500 ${ease} ${
           count > 1 ? "border-b-0" : "rounded-b-xl"
-        } ${device === "mobile" ? "max-[700px]:h-[440px]" : "max-[700px]:h-[220px]"}`}
+        } ${device === "mobile" ? "max-md:h-[440px]" : "max-md:h-[220px]"}`}
       >
         {/* Desktop layer */}
         <div
@@ -197,7 +197,7 @@ export default function ScreenGallery({
             page={device === "desktop" ? current : Math.min(page, gallery.desktop.length - 1)}
             title={title}
             device="desktop"
-            sizes="(max-width: 1000px) 100vw, 1000px"
+            sizes="(max-width: 1023px) 100vw, 1000px"
             priority={priority}
           />
         </div>
@@ -206,7 +206,7 @@ export default function ScreenGallery({
         {hasMobile && (
           <div
             inert={device !== "mobile"}
-            className={`absolute inset-0 flex items-center justify-center py-6 transition-[opacity,transform] duration-500 max-[700px]:py-5 ${ease} ${
+            className={`absolute inset-0 flex items-center justify-center py-6 transition-[opacity,transform] duration-500 max-md:py-5 ${ease} ${
               device === "mobile" ? "scale-100 opacity-100" : "scale-[0.96] opacity-0"
             }`}
           >
@@ -255,7 +255,7 @@ export default function ScreenGallery({
               type="button"
               onClick={() => setPage(i)}
               aria-current={i === current ? "true" : undefined}
-              className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.08em] whitespace-nowrap uppercase transition-colors duration-200 ${
+              className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 font-mono text-label tracking-[0.08em] whitespace-nowrap uppercase transition-colors duration-200 ${
                 i === current
                   ? "border-accent/40 bg-accent/10 text-accent"
                   : "border-ink/10 text-ink/45 hover:text-ink/80"
@@ -264,7 +264,7 @@ export default function ScreenGallery({
               {screen.label}
             </button>
           ))}
-          <span className="ml-auto shrink-0 pl-2 font-mono text-[10px] text-ink/35 tabular-nums">
+          <span className="ml-auto shrink-0 pl-2 font-mono text-label text-ink/35 tabular-nums">
             {String(current + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}
           </span>
         </div>

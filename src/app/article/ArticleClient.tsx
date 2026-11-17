@@ -31,12 +31,12 @@ export default function ArticleClient({ article }: { article: Article }) {
       <Nav />
 
       <div id="main-content" className="min-w-0 flex-1">
-        <section className="mx-auto max-w-[760px] px-8 pt-16 max-[700px]:px-5 max-[700px]:pt-5">
-          <Link href="/blog" className="text-[13px] text-ink/50 no-underline hover:text-accent">
+        <section className="mx-auto max-w-[760px] px-8 pt-16 max-md:px-5 max-md:pt-5">
+          <Link href="/blog" className="text-small text-ink/50 no-underline hover:text-accent">
             ← Writing
           </Link>
 
-          <div className="mt-7 mb-4.5 flex flex-wrap items-center gap-2.5 font-mono text-xs text-accent max-[700px]:mt-5 max-[700px]:mb-3">
+          <div className="mt-7 mb-4.5 flex flex-wrap items-center gap-2.5 font-mono text-label text-accent max-md:mt-5 max-md:mb-3">
             <span className="rounded-full border border-accent/35 px-2.5 py-1">{article.tag}</span>
             <span className="flex items-center text-ink/50">
               <PlatformBadge platform={article.platform} size={13} />
@@ -46,16 +46,16 @@ export default function ArticleClient({ article }: { article: Article }) {
             </span>
           </div>
 
-          <h1 className="font-serif-italic m-0 mb-5 text-[clamp(28px,7vw,48px)] leading-[1.2] font-normal italic max-[700px]:mb-3">
+          <h1 className="font-serif-italic m-0 mb-5 text-display leading-[1.2] font-normal italic max-md:mb-3">
             {article.title}
           </h1>
-          <p className="font-serif-italic m-0 mb-7 max-w-[560px] text-[19px] leading-[1.5] font-normal text-ink/55 italic max-[700px]:mb-4 max-[700px]:text-[15px]">
+          <p className="font-serif-italic m-0 mb-7 max-w-[560px] text-lead leading-[1.5] font-normal text-ink/55 italic max-md:mb-4">
             {article.excerpt}
           </p>
 
-          <div className="mb-8 flex items-center gap-2.5 max-[700px]:mb-5">
+          <div className="mb-8 flex items-center gap-2.5 max-md:mb-5">
             <ImageSlot alt="Gbemi Daniel" placeholder="Photo" shape="circle" className="h-8 w-8" />
-            <span className="text-[13px] text-ink/60">Gbemi Daniel</span>
+            <span className="text-small text-ink/60">Gbemi Daniel</span>
           </div>
 
           <ImageSlot
@@ -64,14 +64,14 @@ export default function ArticleClient({ article }: { article: Article }) {
             src={article.coverImage}
             shape="rounded"
             radius={16}
-            sizes="(max-width: 700px) calc(100vw - 40px), 696px"
-            className="h-[340px] w-full max-[700px]:h-[180px]"
+            sizes="(max-width: 767px) calc(100vw - 40px), 696px"
+            className="h-[340px] w-full max-md:h-[180px]"
           />
         </section>
 
-        <section className="relative mx-auto max-w-[680px] px-8 pt-10 max-[700px]:px-5 max-[700px]:pt-6">
-          <p className="m-0 mb-5.5 text-base leading-[1.75] text-ink/75 max-[700px]:text-[14.5px]">
-            <span className="font-serif-italic float-left pr-2.5 text-[60px] leading-[0.75] text-accent italic max-[700px]:pr-2 max-[700px]:text-[42px]">
+        <section className="relative mx-auto max-w-[680px] px-8 pt-10 max-md:px-5 max-md:pt-6">
+          <p className="m-0 mb-5.5 text-body leading-[1.75] text-ink/75">
+            <span className="font-serif-italic float-left pr-2.5 text-display leading-[0.75] text-accent italic max-md:pr-2">
               {dropCap}
             </span>
             {firstParaRest}
@@ -79,23 +79,23 @@ export default function ArticleClient({ article }: { article: Article }) {
           {restParagraphs.map((para, i) => (
             <p
               key={i}
-              className="m-0 mb-5.5 text-base leading-[1.75] text-ink/75 max-[700px]:text-[14.5px]"
+              className="m-0 mb-5.5 text-body leading-[1.75] text-ink/75"
             >
               {para}
             </p>
           ))}
-          <div className="mt-9 flex items-center gap-4 max-[700px]:mt-6">
-            <span className="font-script text-[28px] font-bold text-accent/75">Gbemi</span>
+          <div className="mt-9 flex items-center gap-4 max-md:mt-6">
+            <span className="font-script text-h2 font-bold text-accent/75">Gbemi</span>
             <span className="h-px flex-1 bg-accent/12" />
           </div>
         </section>
 
-        <section className="mx-auto max-w-[680px] px-8 pt-4 pb-24 max-[700px]:px-5 max-[700px]:pb-14">
-          <div className="rounded-2xl border border-accent/20 p-8 text-center max-[700px]:p-5">
-            <div className="mb-2.5 font-mono text-[11px] tracking-[0.08em] text-ink/45">
+        <section className="mx-auto max-w-[680px] px-8 pt-4 pb-24 max-md:px-5 max-md:pb-14">
+          <div className="rounded-2xl border border-accent/20 p-8 text-center max-md:p-5">
+            <div className="mb-2.5 font-mono text-label tracking-[0.08em] text-ink/45">
               THIS IS A PREVIEW
             </div>
-            <p className="m-0 mb-5 text-sm leading-relaxed text-ink/60 max-[700px]:text-[13px]">
+            <p className="m-0 mb-5 text-small leading-relaxed text-ink/60">
               Read the rest of this piece on {platformName(article.platform)} — where it was
               originally posted.
             </p>
@@ -105,10 +105,10 @@ export default function ArticleClient({ article }: { article: Article }) {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 rounded-full border border-accent/30 py-2 pr-6 pl-2 no-underline transition-colors duration-300 hover:border-accent"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-base text-bg transition-transform duration-300 group-hover:translate-x-0.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-body text-bg transition-transform duration-300 group-hover:translate-x-0.5">
                 →
               </span>
-              <span className="font-mono text-[13px] font-bold tracking-[0.08em] text-accent">
+              <span className="font-mono text-small font-bold tracking-[0.08em] text-accent">
                 CONTINUE READING
               </span>
             </a>

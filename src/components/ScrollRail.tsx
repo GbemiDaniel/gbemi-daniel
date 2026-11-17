@@ -54,11 +54,11 @@ export default function ScrollRail() {
   // Narrower, it would sit on the content; reserving a gutter for it instead
   // pushes the whole page off the grid the top bar aligns to.
   return (
-    <div className="fixed top-1/2 right-7 z-50 hidden -translate-y-1/2 flex-col items-end min-[1340px]:flex">
+    <div className="fixed top-1/2 right-7 z-50 hidden -translate-y-1/2 flex-col items-end xl:flex">
       {total > 0 && (
         <>
           <div
-            className={`text-right font-mono text-[10px] leading-[1.7] tracking-wider text-ink/65 ${textShadow}`}
+            className={`text-right font-mono text-label leading-[1.7] tracking-wider text-ink/65 ${textShadow}`}
           >
             {String(active).padStart(2, "0")}
             <br />/<br />
@@ -68,7 +68,7 @@ export default function ScrollRail() {
         </>
       )}
       <div
-        className={`text-right font-mono text-[9px] leading-[1.7] tracking-widest whitespace-nowrap text-ink/45 ${textShadow}`}
+        className={`text-right font-mono text-label leading-[1.7] tracking-widest whitespace-nowrap text-ink/45 ${textShadow}`}
       >
         CREATIVE
         <br />
@@ -80,7 +80,7 @@ export default function ScrollRail() {
       </div>
       <span className="my-4 mx-0.75 h-1 w-1 rounded-full bg-accent shadow-[0_0_4px_rgba(0,0,0,0.6)]" />
       <div
-        className={`font-mono text-[9px] tracking-[0.15em] whitespace-nowrap text-ink/45 [writing-mode:vertical-rl] ${textShadow}`}
+        className={`font-mono text-label tracking-[0.15em] whitespace-nowrap text-ink/45 [writing-mode:vertical-rl] ${textShadow}`}
       >
         SCROLL TO EXPLORE
       </div>

@@ -238,7 +238,7 @@ export function RailDemo({
           aria-hidden
           className="pointer-events-none absolute top-3 bottom-3 left-3 z-30 w-[232px] rounded-[22px] border border-dashed border-accent/40"
         >
-          <span className="absolute right-3 bottom-2 font-mono text-[9px] tracking-[0.08em] text-accent/70">
+          <span className="absolute right-3 bottom-2 font-mono text-label tracking-[0.08em] text-accent/70">
             LAYOUT BOX · 232PX
           </span>
         </div>
@@ -255,8 +255,8 @@ export function RailDemo({
         <div className={styles.panel + " h-full"} data-expanded={expanded || undefined} data-phase={phase}>
           <div className={styles.inner + " flex h-full flex-col px-[22px] pt-5 pb-4"}>
             <span className="flex items-baseline gap-px">
-              <span className="font-script text-[32px] leading-none font-bold text-accent">G</span>
-              <span data-word="bemi" className="font-serif-italic text-[16px] text-ink/85 italic">
+              <span className="font-script text-h2 leading-none font-bold text-accent">G</span>
+              <span data-word="bemi" className="font-serif-italic text-body text-ink/85 italic">
                 bemi
               </span>
             </span>
@@ -342,7 +342,7 @@ export function RailDemo({
 
             {tree && (
               <div className="grid items-end *:[grid-area:1/1]">
-                <div className={styles.openOnly + " font-mono text-[10px] tracking-[0.08em] text-accent/70"}>
+                <div className={styles.openOnly + " font-mono text-label tracking-[0.08em] text-accent/70"}>
                   RÉSUMÉ ↓
                 </div>
                 {section && (

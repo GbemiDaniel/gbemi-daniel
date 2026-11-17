@@ -27,7 +27,7 @@ const WORK_ITEMS: (ProjectCardData & { stagger: string })[] = [
     key: "chronovault",
     href: "/case-study/chronovault",
     featured: false,
-    stagger: "mt-3.5 max-[700px]:mt-0",
+    stagger: "mt-3.5 max-md:mt-0",
     imgSrc: "/images/projects/chronovault/chronovault.png",
     title: "ChronoVault",
     description: "A digital time-capsule idea that lets people lock away files or messages until a future date. I built the interface from a collaborator's design, bringing the whole idea to life on screen.",
@@ -38,7 +38,7 @@ const WORK_ITEMS: (ProjectCardData & { stagger: string })[] = [
     key: "skillzbloom",
     href: "/case-study/skillzbloom",
     featured: false,
-    stagger: "mt-7 max-[700px]:mt-0",
+    stagger: "mt-7 max-md:mt-0",
     imgSrc: "/images/projects/skillzbloom/desktop.png",
     title: "SkillzBloom",
     description: "Helped build a platform that helps students track their learning. I built the entire Skills section — where users see what they've learned, what they're working on, and their progress — plus a reusable design system used across the app.",
@@ -100,10 +100,10 @@ const CONTACT_SOCIALS = [
   },
 ];
 
-const sectionLabel = "mb-4 font-mono text-xs tracking-[0.1em] text-ink/40";
-const sectionHeading = "m-0 mb-4 text-[clamp(26px,3.6vw,38px)] font-bold leading-[1.15]";
+const sectionLabel = "mb-4 font-mono text-label tracking-[0.1em] text-ink/40";
+const sectionHeading = "m-0 mb-4 text-h2 font-bold leading-[1.15]";
 const sectionLink =
-  "inline-flex items-center gap-2 text-[13px] text-ink/60 no-underline hover:text-accent";
+  "inline-flex items-center gap-2 text-small text-ink/60 no-underline hover:text-accent";
 const chromeDot = "h-[7px] w-[7px] rounded-full bg-ink/20";
 const arrowCircleBase =
   "flex shrink-0 items-center justify-center rounded-full bg-accent text-bg transition-[transform,box-shadow] duration-300 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]";
@@ -113,10 +113,10 @@ function MarqueeGroup() {
     <div className="flex shrink-0 items-center gap-7 pr-7">
       {STACK_WORDS.map((word) => (
         <Fragment key={word}>
-          <span className="whitespace-nowrap text-[clamp(26px,4.4vw,44px)] font-bold text-ink/85">
+          <span className="whitespace-nowrap text-display font-bold text-ink/85">
             {word}
           </span>
-          <span className="text-[clamp(26px,4.4vw,44px)] font-bold text-accent">/</span>
+          <span className="text-display font-bold text-accent">/</span>
         </Fragment>
       ))}
     </div>
@@ -135,11 +135,11 @@ export default function Home() {
         {/* HERO — intentionally untagged: it's the intro, not one of the
             numbered sections (matches the "01 — WORK" etc. labels below,
             which don't count the hero either). */}
-        <section className="relative overflow-hidden px-0 pt-10 pb-24 max-[700px]:pt-5">
+        <section className="relative overflow-hidden px-0 pt-10 pb-24 max-md:pt-5">
           <div className="pointer-events-none absolute -top-30 right-[-10%] h-130 w-130 rounded-full bg-[radial-gradient(circle,rgba(140,210,60,0.16),transparent_70%)] blur-[50px]" />
           <div className="pointer-events-none absolute -bottom-55 left-[-10%] h-85 w-[120%] rotate-[-4deg] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(90,150,45,0.14),transparent_70%)] blur-[60px]" />
           <div className="relative mx-auto max-w-300 px-8">
-            <Reveal className="mb-10 font-mono text-xs leading-[1.7] text-ink/45">
+            <Reveal className="mb-10 font-mono text-label leading-[1.7] text-ink/45">
               <div>&gt; frontend engineer</div>
               <div>+ react / next.js / typescript</div>
             </Reveal>
@@ -154,31 +154,32 @@ export default function Home() {
                       </span>
                       <span className={styles.rulePlus} />
                     </div>
-                    <Reveal y={18} duration={0.9}>
-                      <h1 className="m-0 text-[clamp(24px,3.4vw,40px)] leading-[1.15] font-semibold tracking-[-0.02em]">
-                        Great interfaces aren&apos;t designed. They&apos;re{" "}
-                        <span className="text-accent">engineered.</span>
+                    <Reveal>
+                      <h1 className="m-0 text-h2 leading-[1.15] font-semibold tracking-[-0.02em]">
+                        Design and engineering, held to{" "}
+                        <span className="text-accent">the same standard.</span>
                       </h1>
                     </Reveal>
                   </div>
-                  <Reveal y={16} delay={0.15}>
-                    <p className="mt-6 ml-4.25 max-w-105 text-sm leading-relaxed text-ink/62">
-                      I build websites that actually fit the people and businesses they&apos;re
-                      made for — not a template with the colors swapped.
+                  <Reveal delay={0.08}>
+                    <p className="mt-6 ml-4.25 max-w-105 text-small leading-relaxed text-ink/62">
+                      I design and engineer websites and digital products around the needs of
+                      your business and the expectations of your users, and every decision
+                      answers to both.
                     </p>
                   </Reveal>
-                  <div className="mt-9 ml-4.25 font-mono text-[10px] leading-relaxed tracking-[0.08em] whitespace-nowrap text-ink/30">
-                    BUILDING DIGITAL EXPERIENCES /
+                  <div className="mt-9 ml-4.25 font-mono text-label leading-relaxed tracking-[0.08em] whitespace-nowrap text-ink/30">
+                    INTENTIONAL BY DESIGN /
                   </div>
-                  <div className="mt-auto ml-4.25 flex max-w-105 flex-wrap items-center gap-5 border-t border-white/8 pt-10 max-[700px]:hidden">
+                  <div className="mt-auto ml-4.25 flex max-w-105 flex-wrap items-center gap-5 border-t border-white/8 pt-10 max-md:hidden">
                     <Link href="/work" className="group flex items-center gap-3.5 text-inherit no-underline hover:opacity-80">
-                      <span className={`${arrowCircleBase} h-10 w-10 text-[15px]`}>→</span>
-                      <span className="font-mono text-[11px] tracking-[0.08em] text-ink">
+                      <span className={`${arrowCircleBase} h-10 w-10 text-body`}>→</span>
+                      <span className="font-mono text-label tracking-[0.08em] text-ink">
                         VIEW MY WORK
                       </span>
                     </Link>
                     <span className="h-px min-w-10 flex-1 bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.25)_0_4px,transparent_4px_8px)]" />
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] text-ink/40">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-label tracking-[0.08em] text-ink/40">
                       SCROLL{" "}
                       <span className="inline-block animate-[scrollBob_1.6s_ease-in-out_infinite]">
                         ↓
@@ -188,13 +189,13 @@ export default function Home() {
                 </div>
 
                 <div className="relative min-w-65 flex-1 basis-70">
-                  <CameraFrame className="h-[clamp(300px,36vw,440px)] w-full max-[700px]:h-[clamp(200px,52vw,260px)]">
+                  <CameraFrame className="h-[clamp(300px,36vw,440px)] w-full max-md:h-[clamp(200px,52vw,260px)]">
                     <ImageSlot
                       alt="Portrait of Daniel"
                       placeholder="Drop Daniel's photo"
                       src="/images/portrait-hero.jpg"
                       objectPosition="center 20%"
-                      sizes="(max-width: 700px) 90vw, 500px"
+                      sizes="(max-width: 767px) 90vw, 500px"
                       shape="rounded"
                       radius={12}
                       className="h-full w-full"
@@ -203,15 +204,15 @@ export default function Home() {
                   </CameraFrame>
                 </div>
 
-                <div className="mt-8 hidden max-[700px]:flex max-w-105 flex-wrap items-center gap-5 border-t border-white/8 pt-10">
+                <div className="mt-8 hidden max-md:flex max-w-105 flex-wrap items-center gap-5 border-t border-white/8 pt-10">
                   <Link href="/work" className="group flex items-center gap-3.5 text-inherit no-underline hover:opacity-80">
-                    <span className={`${arrowCircleBase} h-10 w-10 text-[15px]`}>→</span>
-                    <span className="font-mono text-[11px] tracking-[0.08em] text-ink">
+                    <span className={`${arrowCircleBase} h-10 w-10 text-body`}>→</span>
+                    <span className="font-mono text-label tracking-[0.08em] text-ink">
                       VIEW MY WORK
                     </span>
                   </Link>
                   <span className="h-px min-w-10 flex-1 bg-[repeating-linear-gradient(to_right,rgba(255,255,255,0.25)_0_4px,transparent_4px_8px)]" />
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] text-ink/40">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-label tracking-[0.08em] text-ink/40">
                     SCROLL{" "}
                     <span className="inline-block animate-[scrollBob_1.6s_ease-in-out_infinite]">
                       ↓
@@ -227,7 +228,7 @@ export default function Home() {
         {/* Divider on the full-width section, content capped inside — so
             the line runs to the nav and viewport edges like the footer's. */}
         <section data-section-index="1" className="border-t border-accent/12">
-          <div className="mx-auto max-w-300 px-8 py-20 max-[700px]:px-5 max-[700px]:py-14">
+          <div className="mx-auto max-w-300 px-8 py-20 max-md:px-5 max-md:py-14">
           <Reveal className="mb-12 flex flex-wrap items-start justify-between gap-6">
             <div>
               <div className={sectionLabel}>
@@ -237,11 +238,11 @@ export default function Home() {
                   supporting line underneath, sentence case. The "who it's
                   for" clause keeps its accent tint on the supporting line
                   instead of losing the color emphasis entirely. */}
-              <h2 className="m-0 mb-2 max-w-130 text-[clamp(24px,3.2vw,34px)] leading-[1.25] font-bold">
-                A few things I&apos;ve built myself.
+              <h2 className="m-0 mb-2 max-w-130 text-h2 leading-[1.25] font-bold">
+                Recent work.
               </h2>
-              <p className="m-0 mb-4 max-w-110 text-[13px] leading-relaxed text-accent/80">
-                For professionals and people with an idea.
+              <p className="m-0 mb-4 max-w-110 text-small leading-relaxed text-accent/80">
+                For clients, alongside teams, and on my own initiative.
               </p>
               <Link href="/work" className={sectionLink}>
                 → VIEW ALL PROJECTS
@@ -272,10 +273,10 @@ export default function Home() {
               <span className="text-accent">02</span> — STACK
             </div>
             <h2 className={sectionHeading}>
-              What I bring to <span className="text-accent">the build.</span>
+              Modern tools, <span className="text-accent">applied with discipline.</span>
             </h2>
-            <span className="inline-flex items-center gap-2 text-[13px] text-ink/60">
-              A few of the tools behind the work.
+            <span className="inline-flex items-center gap-2 text-small text-ink/60">
+              The technologies I rely on to deliver fast, accessible and maintainable products.
             </span>
           </Reveal>
 
@@ -294,11 +295,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mx-auto mt-7 hidden max-w-300 flex-wrap gap-3 px-8 min-[700px]:flex">
+          <div className="mx-auto mt-7 hidden max-w-300 flex-wrap gap-3 px-8 md:flex">
             {STACK_PILLS.map((pill) => (
               <span
                 key={pill}
-                className="rounded-full border border-accent/20 px-4 py-2 font-mono text-xs tracking-wider text-ink/60 transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent hover:bg-accent hover:text-bg"
+                className="rounded-full border border-accent/20 px-4 py-2 font-mono text-label tracking-wider text-ink/60 transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent hover:bg-accent hover:text-bg"
               >
                 {pill}
               </span>
@@ -307,22 +308,21 @@ export default function Home() {
         </section>
 
         {/* ABOUT TEASER */}
-        <section data-section-index="3" className="mx-auto max-w-300 px-8 pt-18 pb-16 max-[700px]:px-5 max-[700px]:pt-12 max-[700px]:pb-10">
+        <section data-section-index="3" className="mx-auto max-w-300 px-8 pt-18 pb-16 max-md:px-5 max-md:pt-12 max-md:pb-10">
           <Reveal className="mb-8">
             <div className={sectionLabel}>
               <span className="text-accent">03</span> — ABOUT
             </div>
-            {/* Same words as approved, split into a short primary line (still
-                bold, still ends on accent) and a calmer supporting line
+            {/* Short primary line (still bold, still ends on accent) and a calmer supporting line
                 underneath — the pattern the Stack section already uses.
                 Sentence case instead of full caps too: caps read fine short,
                 but slow reading down once a heading runs this long. */}
-            <h2 className="m-0 mb-2 max-w-140 text-[clamp(24px,3.2vw,34px)] leading-[1.25] font-bold">
-              The person behind the{" "}
-              <span className="text-accent">idea, the code, the products, and the service.</span>
+            <h2 className="m-0 mb-2 max-w-140 text-h2 leading-[1.25] font-bold">
+              Approach, principles and{" "}
+              <span className="text-accent">background.</span>
             </h2>
-            <p className="m-0 mb-4 max-w-120 text-[13px] leading-relaxed text-ink/60">
-              And why I&apos;m the best fit to bring yours to life.
+            <p className="m-0 mb-4 max-w-120 text-small leading-relaxed text-ink/60">
+              What informs the way I work, and why it matters to the outcome.
             </p>
             <Link href="/about" className={sectionLink}>
               → GET TO KNOW ME
@@ -333,7 +333,7 @@ export default function Home() {
             className="block overflow-hidden rounded-xl border border-accent/15 text-inherit no-underline transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-accent/40"
           >
             <div className="flex flex-wrap">
-              <div className="w-65 flex-[0_0_260px] max-[700px]:w-full max-[700px]:flex-[1_1_100%]">
+              <div className="w-65 flex-[0_0_260px] max-md:w-full max-md:flex-[1_1_100%]">
                 <div className="flex items-center gap-1.5 border-b border-accent/15 bg-band px-3.5 py-2.5">
                   <span className={chromeDot} />
                   <span className={chromeDot} />
@@ -344,15 +344,15 @@ export default function Home() {
                   placeholder="Drop Daniel's photo"
                   src="/images/portrait-about.jpg"
                   objectPosition="center 20%"
-                  sizes="(max-width: 700px) 90vw, 260px"
+                  sizes="(max-width: 767px) 90vw, 260px"
                   shape="rect"
                   className="h-50 w-full"
                 />
               </div>
-              <div className="flex min-w-70 flex-1 items-center border-l border-accent/15 px-9 py-8 max-[700px]:border-t max-[700px]:border-l-0 max-[700px]:px-5 max-[700px]:py-6">
-                <p className="m-0 max-w-120 text-[15px] leading-relaxed text-ink/60">
-                  How I work, and why every build starts with who it&apos;s for. More on the
-                  About page.
+              <div className="flex min-w-70 flex-1 items-center border-l border-accent/15 px-9 py-8 max-md:border-t max-md:border-l-0 max-md:px-5 max-md:py-6">
+                <p className="m-0 max-w-120 text-body leading-relaxed text-ink/60">
+                  How I take a project from first conversation to a finished product, and the
+                  standards I hold throughout.
                 </p>
               </div>
             </div>
@@ -364,38 +364,38 @@ export default function Home() {
             content box — so the glow fades out instead of ending in a hard
             vertical edge where the 1200px box stops. */}
         <section data-section-index="4" className="overflow-hidden">
-          <div className="relative mx-auto max-w-300 px-8 pt-20 pb-24 max-[700px]:px-5 max-[700px]:pt-14 max-[700px]:pb-16">
+          <div className="relative mx-auto max-w-300 px-8 pt-20 pb-24 max-md:px-5 max-md:pt-14 max-md:pb-16">
           <div className="pointer-events-none absolute -top-25 left-[-10%] h-120 w-120 rounded-full bg-[radial-gradient(circle,rgba(140,210,60,0.14),transparent_70%)] blur-[50px]" />
           <Reveal className="relative mb-10">
             <div className={sectionLabel}>
               <span className="text-accent">04</span> — CONTACT
             </div>
             <h2 className={sectionHeading}>
-              Got an idea worth <span className="text-accent">building?</span>
+              Let&apos;s discuss what you&apos;re <span className="text-accent">building.</span>
             </h2>
             <a href="mailto:gbemidaniel01@gmail.com" className={sectionLink}>
               → gbemidaniel01@gmail.com
             </a>
           </Reveal>
           <div className="flex flex-wrap overflow-hidden rounded-[20px] border border-accent/15">
-            <div className="flex min-w-70 flex-1 items-center p-12 max-[700px]:p-6">
+            <div className="flex min-w-70 flex-1 items-center p-12 max-md:p-6">
               <Link href="/contact" className="group flex items-center gap-3.5 text-inherit no-underline hover:opacity-80">
-                <span className={`${arrowCircleBase} h-13 w-13 text-lg max-[700px]:h-10 max-[700px]:w-10 max-[700px]:text-[15px]`}>→</span>
-                <span className="font-mono text-[13px] tracking-[0.08em] text-ink">
+                <span className={`${arrowCircleBase} h-13 w-13 text-lead max-md:h-10 max-md:w-10`}>→</span>
+                <span className="font-mono text-small tracking-[0.08em] text-ink">
                   START A CONVERSATION
                 </span>
               </Link>
             </div>
-            <div className="flex w-full flex-row border-t border-accent/15 min-[700px]:w-37.5 min-[700px]:flex-none min-[700px]:flex-col min-[700px]:border-t-0 min-[700px]:border-l">
+            <div className="flex w-full flex-row border-t border-accent/15 md:w-37.5 md:flex-none md:flex-col md:border-t-0 md:border-l">
               {CONTACT_SOCIALS.map((s, i) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative flex flex-1 items-center justify-center overflow-hidden py-4 font-mono text-xs tracking-widest text-ink/50 no-underline transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent/5 hover:text-accent ${
+                  className={`group relative flex flex-1 items-center justify-center overflow-hidden py-4 font-mono text-label tracking-widest text-ink/50 no-underline transition-colors duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent/5 hover:text-accent ${
                     i < CONTACT_SOCIALS.length - 1
-                      ? "border-r border-accent/15 min-[700px]:border-r-0 min-[700px]:border-b"
+                      ? "border-r border-accent/15 md:border-r-0 md:border-b"
                       : ""
                   }`}
                 >

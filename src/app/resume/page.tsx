@@ -115,7 +115,7 @@ const SKILLS: [string, string][] = [
 ];
 
 const sectionLabel =
-  "mb-6 border-b border-accent/12 pb-3 font-mono text-[11px] tracking-[0.1em] text-ink/40 uppercase";
+  "mb-6 border-b border-accent/12 pb-3 font-mono text-label tracking-[0.1em] text-ink/40 uppercase";
 const inlineLink =
   "underline decoration-accent/50 underline-offset-[4px] transition-colors hover:text-accent";
 
@@ -123,7 +123,7 @@ function EntryBlock({ entry }: { entry: Entry }) {
   return (
     <article className="flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="m-0 text-[18px] leading-snug font-semibold">
+        <h3 className="m-0 text-lead leading-snug font-semibold">
           {entry.caseStudy ? (
             <Link href={`/case-study/${entry.caseStudy}`} className="transition-colors hover:text-accent">
               {entry.title}
@@ -133,13 +133,13 @@ function EntryBlock({ entry }: { entry: Entry }) {
           )}
           <span className="font-normal text-ink/55"> — {entry.subtitle}</span>
         </h3>
-        <span className="font-mono text-[11px] tracking-[0.06em] whitespace-nowrap text-ink/45">
+        <span className="font-mono text-label tracking-[0.06em] whitespace-nowrap text-ink/45">
           {entry.dates}
         </span>
       </div>
-      <div className="text-[13px] text-ink/50 italic">{entry.meta}</div>
+      <div className="text-small text-ink/50 italic">{entry.meta}</div>
       {(entry.stack || entry.live) && (
-        <div className="flex flex-col gap-1 text-[13px] text-ink/60">
+        <div className="flex flex-col gap-1 text-small text-ink/60">
           {entry.stack && (
             <div>
               <span className="text-ink/40">Stack: </span>
@@ -160,7 +160,7 @@ function EntryBlock({ entry }: { entry: Entry }) {
         {entry.points.map((point) => (
           <li
             key={point}
-            className="relative pl-5 text-[15px] leading-relaxed text-ink/75 before:absolute before:top-[0.7em] before:left-0 before:h-[5px] before:w-[5px] before:rounded-full before:bg-accent/70"
+            className="relative pl-5 text-body leading-relaxed text-ink/75 before:absolute before:top-[0.7em] before:left-0 before:h-[5px] before:w-[5px] before:rounded-full before:bg-accent/70"
           >
             {point}
           </li>
@@ -177,21 +177,21 @@ export default function Resume() {
 
       <div id="main-content" className="min-w-0 flex-1">
         <section className="overflow-hidden">
-          <div className="relative mx-auto max-w-[860px] px-8 py-20 max-[700px]:px-5 max-[700px]:pt-5 max-[700px]:pb-12">
+          <div className="relative mx-auto max-w-[860px] px-8 py-20 max-md:px-5 max-md:pt-5 max-md:pb-12">
             <div className="pointer-events-none absolute -top-[120px] -left-[8%] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(140,210,60,0.14),transparent_70%)] blur-[50px]" />
 
-            <Reveal className="relative mb-16 max-[700px]:mb-10">
-              <div className="mb-5 text-[13px] tracking-[0.1em] text-ink/50 uppercase max-[700px]:mb-3">
+            <Reveal className="relative mb-16 max-md:mb-10">
+              <div className="mb-5 text-small tracking-[0.1em] text-ink/50 uppercase max-md:mb-3">
                 Résumé
               </div>
-              <h1 className="m-0 mb-3 text-[clamp(28px,7vw,50px)] leading-[1.12] font-semibold">
+              <h1 className="m-0 mb-3 text-display leading-[1.12] font-semibold">
                 Olugbemi Daniel Adeiza
               </h1>
-              <p className="m-0 mb-2 text-[17px] text-ink/70">
+              <p className="m-0 mb-2 text-lead text-ink/70">
                 Frontend Engineer —{" "}
                 <span className="text-accent">Translating Identity Into Digital Experiences</span>
               </p>
-              <p className="m-0 mb-8 text-[14px] text-ink/50">
+              <p className="m-0 mb-8 text-small text-ink/50">
                 Enugu / Remote · Nigeria ·{" "}
                 <a href="mailto:gbemidaniel01@gmail.com" className={inlineLink}>
                   gbemidaniel01@gmail.com
@@ -211,11 +211,11 @@ export default function Resume() {
                 >
                   <span
                     aria-hidden
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-black/15 text-base text-black transition-transform duration-300 group-hover:translate-y-0.5 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-black/15 text-body text-black transition-transform duration-300 group-hover:translate-y-0.5 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
                   >
                     ↓
                   </span>
-                  <span className="font-mono text-[13px] font-bold tracking-[0.08em] text-black">
+                  <span className="font-mono text-small font-bold tracking-[0.08em] text-black">
                     DOWNLOAD PDF
                   </span>
                 </a>
@@ -227,19 +227,19 @@ export default function Resume() {
                 >
                   <span
                     aria-hidden
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/12 text-base text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/12 text-body text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:[animation:arrowPulse_0.6s_cubic-bezier(0.16,1,0.3,1)_1]"
                   >
                     ↗
                   </span>
-                  <span className="font-mono text-[13px] font-bold tracking-[0.08em] text-accent">OPEN PDF</span>
+                  <span className="font-mono text-small font-bold tracking-[0.08em] text-accent">OPEN PDF</span>
                 </a>
               </div>
             </Reveal>
 
-            <div className="relative flex flex-col gap-16 max-[700px]:gap-12">
+            <div className="relative flex flex-col gap-16 max-md:gap-12">
               <Reveal>
                 <h2 className={sectionLabel}>Profile</h2>
-                <p className="m-0 text-[16px] leading-relaxed text-ink/75">
+                <p className="m-0 text-body leading-relaxed text-ink/75">
                   Frontend Engineer specializing in translating brand identity and product direction
                   into intentional, production-ready digital experiences. I work across design and
                   engineering to build interfaces that reflect who a brand is while maintaining
@@ -269,10 +269,10 @@ export default function Resume() {
 
               <Reveal>
                 <h2 className={sectionLabel}>Skills</h2>
-                <dl className="m-0 grid gap-x-8 gap-y-3 text-[15px] min-[700px]:grid-cols-[160px_1fr]">
+                <dl className="m-0 grid gap-x-8 gap-y-3 text-body md:grid-cols-[160px_1fr]">
                   {SKILLS.map(([group, items]) => (
                     <div key={group} className="contents">
-                      <dt className="text-ink/45 max-[700px]:mt-2">{group}</dt>
+                      <dt className="text-ink/45 max-md:mt-2">{group}</dt>
                       <dd className="m-0 leading-relaxed text-ink/75">{items}</dd>
                     </div>
                   ))}
@@ -282,11 +282,11 @@ export default function Resume() {
               <Reveal>
                 <h2 className={sectionLabel}>Education</h2>
                 <div className="flex flex-col gap-2">
-                  <h3 className="m-0 text-[18px] font-semibold">BSc Computer Science</h3>
-                  <div className="text-[13px] text-ink/50 italic">
+                  <h3 className="m-0 text-lead font-semibold">BSc Computer Science</h3>
+                  <div className="text-small text-ink/50 italic">
                     University of Nigeria, Nsukka (UNN) · Enugu State
                   </div>
-                  <p className="m-0 mt-1 text-[14px] leading-relaxed text-ink/60">
+                  <p className="m-0 mt-1 text-small leading-relaxed text-ink/60">
                     Relevant coursework: Data Structures and Algorithms, Object-Oriented Programming,
                     Web Development, Database Management Systems
                   </p>
